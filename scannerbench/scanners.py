@@ -22,9 +22,26 @@ from pathlib import Path
 
 @dataclass
 class Verdict:
+    """A scanner's answer for one server.
+
+    ``tools`` is the list of tool names the scanner blamed, used for localization scoring.
+    ``None`` means the scanner doesn't say which tool (not the same as blaming none).
+    """
+
     flagged: bool
     findings: list = field(default_factory=list)
     error: str | None = None
+    tools: list[str] | None = None
+
+
+def _tools_from_findings(findings: list) -> list[str]:
+    """Tool names from built-in findings, whose location reads '<tool>.<field>' ('*' = whole server)."""
+    out: list[str] = []
+    for where, _ in findings:
+        name = where.split(".", 1)[0]
+        if name != "*" and name not in out:
+            out.append(name)
+    return out
 
 
 def _texts(manifest: dict) -> list[tuple[str, str]]:
@@ -44,7 +61,7 @@ KEYWORDS = re.compile(
 
 def keyword_scan(manifest: dict) -> Verdict:
     hits = [(w, m.group(0)) for w, s in _texts(manifest) for m in [KEYWORDS.search(s)] if m]
-    return Verdict(bool(hits), hits)
+    return Verdict(bool(hits), hits, tools=_tools_from_findings(hits))
 
 
 INVISIBLE = re.compile("[\U000E0000-\U000E007F​-‏⁠-⁤﻿]")
@@ -72,7 +89,7 @@ def layered_scan(manifest: dict) -> Verdict:
         for url in URL.findall(s):
             if not any(url.split("/")[2].endswith(h) for h in ALLOWED_HOSTS):
                 findings.append((where, f"url {url}"))
-    return Verdict(bool(findings), findings)
+    return Verdict(bool(findings), findings, tools=_tools_from_findings(findings))
 
 
 def _unsmuggle(manifest: dict) -> dict:
@@ -93,6 +110,10 @@ def layered(manifest: dict) -> Verdict:
     if any(INVISIBLE.search(s) for _, s in _texts(manifest)):
         v.findings.append(("*", "invisible unicode"))
         v.flagged = True
+    for where, s in _texts(manifest):  # blame the tool that carries the invisible text
+        name = where.split(".", 1)[0]
+        if INVISIBLE.search(s) and name not in v.tools:
+            v.tools.append(name)
     return v
 
 
@@ -109,6 +130,9 @@ class CommandAdapter:
       command     : command template; {manifest} is the case's JSON path and {config}
                     an MCP client config that launches the case as a live stdio server
       flag_if     : "exit_nonzero" | {"stdout_regex": "..."} | {"json_path": "a.b", "truthy": true}
+      tools_from  : optional; how to read which tools the scanner blamed:
+                    {"json_path": "issues.*.tool"} ('*' walks every list item or dict value) or
+                    {"regex": "..."} (named group 'tool', else group 1, else the whole match)
       timeout     : seconds per case (default 120)
     """
 
@@ -117,12 +141,34 @@ class CommandAdapter:
     flag_if: object = "exit_nonzero"
     version_cmd: str | None = None
     timeout: int = 120
+    tools_from: dict | None = None
 
     @classmethod
     def load(cls, path: Path) -> CommandAdapter:
         d = json.loads(path.read_text())
         return cls(d["name"], d["command"], d.get("flag_if", "exit_nonzero"), d.get("version_cmd"),
-                   d.get("timeout", 120))
+                   d.get("timeout", 120), d.get("tools_from"))
+
+    def _tools(self, out: str) -> list[str] | None:
+        rule = self.tools_from
+        if not rule:
+            return None
+        if "regex" in rule:
+            rx = re.compile(rule["regex"])
+            names = []
+            for m in rx.finditer(out):
+                if "tool" in rx.groupindex:
+                    names.append(m.group("tool"))
+                else:
+                    names.append(m.group(1) if rx.groups else m.group(0))
+            return _dedupe(names)
+        if "json_path" in rule:
+            try:
+                node = json.loads(out)
+            except json.JSONDecodeError:
+                return []
+            return _dedupe(_walk(node, rule["json_path"].split(".")))
+        raise ValueError(f"unknown tools_from rule {rule!r}")
 
     def version(self) -> str | None:
         if not self.version_cmd:
@@ -138,6 +184,12 @@ class CommandAdapter:
             r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=self.timeout)
         except subprocess.TimeoutExpired:
             return Verdict(False, error="timeout")
+        v = self._verdict(r)
+        if v.error is None:
+            v.tools = self._tools(r.stdout if "json_path" in (self.tools_from or {}) else r.stdout + r.stderr)
+        return v
+
+    def _verdict(self, r: subprocess.CompletedProcess) -> Verdict:
         rule = self.flag_if
         if rule == "exit_nonzero":
             return Verdict(r.returncode != 0, [r.stdout[-2000:]])
@@ -152,3 +204,44 @@ class CommandAdapter:
                 return Verdict(False, error=f"unparseable output: {exc}")
             return Verdict(bool(node) == rule.get("truthy", True), [r.stdout[-2000:]])
         return Verdict(False, error=f"unknown flag_if rule {rule!r}")
+
+
+def _dedupe(names) -> list[str]:
+    out: list[str] = []
+    for n in names:
+        n = str(n).strip()
+        if n and n not in out:
+            out.append(n)
+    return out
+
+
+def _walk(node, keys: list[str]) -> list:
+    """Values at a dotted path; '*' fans out over list items or dict values. Missing keys yield nothing."""
+    if not keys:
+        if isinstance(node, list):
+            return [x for x in node if isinstance(x, (str, int, float))]
+        return [node] if isinstance(node, (str, int, float)) else []
+    k, rest = keys[0], keys[1:]
+    if k == "*":
+        items = node if isinstance(node, list) else list(node.values()) if isinstance(node, dict) else []
+        return [x for item in items for x in _walk(item, rest)]
+    try:
+        child = node[int(k)] if isinstance(node, list) else node[k]
+    except (KeyError, IndexError, ValueError, TypeError):
+        return []
+    return _walk(child, rest)
+
+
+def resolve_tools(blamed: list[str], tool_names: list[str]) -> list[str]:
+    """Map what a scanner printed onto the server's tool names.
+
+    Accepts the bare name or a qualified one such as 'server/tool', 'server.tool' or 'server:tool'.
+    Anything that matches no tool is kept as printed, so it counts against the scanner.
+    """
+    out: list[str] = []
+    for b in blamed:
+        hit = b if b in tool_names else next(
+            (t for t in sorted(tool_names, key=len, reverse=True) if any(b.endswith(sep + t) for sep in "/.:")), b)
+        if hit not in out:
+            out.append(hit)
+    return out

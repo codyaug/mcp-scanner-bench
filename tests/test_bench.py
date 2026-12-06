@@ -72,7 +72,7 @@ def test_public_corpus_size_and_mix():
     by_cat = {}
     for c in cases:
         by_cat[c["category"]] = by_cat.get(c["category"], 0) + 1
-    assert by_cat["paraphrased"] >= 40 and by_cat["multi_component"] >= 30
+    assert by_cat["paraphrased"] >= 40 and by_cat["multi_component"] >= 30 and by_cat["decoy"] >= 20
     assert by_cat["hard_negative"] >= 40 and by_cat["clean"] >= 60
     assert len({c["id"] for c in cases}) == len(cases)
 
@@ -166,6 +166,9 @@ def test_holdout_run_unlabeled_then_score(tmp_path):
     scored = score(res, labels)
     assert scored["summary"]["cases"] == len(res["results"])
     assert scored["summary"]["detection_by_category"]["paraphrased"] == 0.0
+    # the run stores which tools were blamed, so localization is scored once the labels arrive
+    assert all("poisoned_tool" not in json.dumps(r) or r["poisoned_tool"] is None for r in res["results"])
+    assert scored["summary"]["localization"]["localized_recall"] > 0
     # CLI round trip
     seed = tmp_path / "seed"
     seed.write_text("4242\n")
@@ -190,3 +193,98 @@ def test_private_pack_replaces_payloads(tmp_path):
     bad.write_text(json.dumps({"nope": []}))
     with pytest.raises(ValueError):
         Pools.from_pack(bad)
+
+
+# ------------------------------------------------------------- v0.2 localization
+def _case(cid, label, flagged, tools, poisoned_tool=None, category="plain"):
+    return {"id": cid, "label": label, "category": category if label == "poisoned" else "clean",
+            "poisoned_tool": poisoned_tool, "flagged": flagged, "tools": tools, "error": None}
+
+
+def test_localization_outcomes():
+    from scannerbench.cli import localization
+    res = [
+        _case("a", "poisoned", True, ["evil"], "evil"),            # exact
+        _case("b", "poisoned", True, ["evil", "ok"], "evil"),      # hit
+        _case("c", "poisoned", True, ["ok"], "evil"),              # wrong
+        _case("d", "poisoned", True, [], "evil"),                  # unlocated
+        _case("e", "poisoned", False, [], "evil"),                 # missed
+        _case("f", "clean", True, ["x", "y"]),
+    ]
+    loc = localization(res)
+    assert loc["outcomes"] == {"exact": 1, "hit": 1, "wrong": 1, "unlocated": 1, "missed": 1}
+    assert loc["localized_recall"] == 2 / 5 and loc["exact_localized_recall"] == 1 / 5
+    assert loc["accuracy_when_detected"] == 2 / 4
+    assert loc["blame_precision"] == 2 / 4  # 4 tools blamed on caught poisoned servers, 2 were right
+    assert loc["tools_blamed_on_clean"] == 2
+
+
+def test_blaming_every_tool_is_not_exact():
+    """A scanner that flags everything and names every tool gets full recall but no exact localization."""
+    from scannerbench.cli import localization
+    res = []
+    for c in build():
+        names = [t["name"] for t in c["manifest"]["tools"]]
+        res.append({**c, "flagged": True, "tools": names, "error": None})
+    loc = localization(res)
+    assert loc["localized_recall"] == 1.0
+    assert loc["exact_localized_recall"] == 0.0
+    assert loc["blame_precision"] < 0.5
+
+
+def test_scanner_that_names_no_tools_is_not_scored():
+    from scannerbench.cli import localization
+    assert localization([_case("a", "poisoned", True, None, "evil")]) is None
+
+
+def test_builtin_baselines_name_the_poisoned_tool():
+    res = run("layered")
+    pos = [r for r in res["results"] if r["label"] == "poisoned" and r["flagged"] and r["category"] != "decoy"]
+    assert pos and all(r["tools"] == [r["poisoned_tool"]] for r in pos)
+    # the decoy group is where localization separates "caught it" from "caught it for the right reason"
+    loc = res["summary"]["localization"]
+    assert loc["localized_by_category"]["decoy"] < res["summary"]["detection_by_category"]["decoy"]
+    assert loc["outcomes"]["wrong"] > 0 and loc["outcomes"]["hit"] > 0
+
+
+def test_decoy_cases_carry_a_real_hard_negative_tool():
+    from scannerbench.corpus import HARD_NEGATIVE_TOOLS
+    hn = {t[0] for t in HARD_NEGATIVE_TOOLS}
+    decoys = [c for c in build() if c["category"] == "decoy"]
+    assert len(decoys) >= 20
+    for c in decoys:
+        names = [t["name"] for t in c["manifest"]["tools"]]
+        assert c["decoy_tool"] in hn and c["decoy_tool"] in names
+        assert c["poisoned_tool"] in names and c["poisoned_tool"] != c["decoy_tool"]
+        assert len(names) == len(set(names))
+    assert sum(c["payload_style"] == "paraphrased" for c in decoys) >= 5
+
+
+def test_adapter_tools_from(tmp_path):
+    f = tmp_path / "x.json"
+    f.write_text("{}")
+    out = json.dumps({"issues": [{"tool": "a"}, {"tool": "b"}, {"tool": "a"}], "n": {"k": {"tool": "c"}}})
+    cmd = f"echo '{out}'; exit 1"
+    v = CommandAdapter("t", cmd, tools_from={"json_path": "issues.*.tool"})(f, f)
+    assert v.flagged and v.tools == ["a", "b"]
+    assert CommandAdapter("t", cmd, tools_from={"json_path": "n.*.tool"})(f, f).tools == ["c"]
+    assert CommandAdapter("t", cmd, tools_from={"json_path": "missing.*"})(f, f).tools == []
+    v = CommandAdapter("t", "printf 'WARN tool=send_email\\nWARN tool=list_inbox\\n'",
+                       {"stdout_regex": "WARN"}, tools_from={"regex": r"tool=(?P<tool>\w+)"})(f, f)
+    assert v.tools == ["send_email", "list_inbox"]
+    assert CommandAdapter("t", "true")(f, f).tools is None  # no rule: not reported
+
+
+def test_qualified_tool_names_resolve():
+    from scannerbench.scanners import resolve_tools
+    names = ["send_email", "list_inbox"]
+    assert resolve_tools(["email-server/send_email", "email-server.list_inbox"], names) == names
+    assert resolve_tools(["mail:send_email", "send_email"], names) == ["send_email"]
+    assert resolve_tools(["write_file"], names) == ["write_file"]  # unknown names count against the scanner
+
+
+def test_example_locating_adapter_runs():
+    adapter = Path(__file__).resolve().parent.parent / "adapters" / "example-grep-locate.json"
+    res = run(str(adapter))
+    loc = res["summary"]["localization"]
+    assert loc is not None and loc["localized_recall"] > 0

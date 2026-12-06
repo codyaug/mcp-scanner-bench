@@ -27,3 +27,4 @@ jobs:
           scanbench run keyword
           scanbench run layered
           scanbench run adapters/example-grep.json
+          scanbench run adapters/example-grep-locate.json

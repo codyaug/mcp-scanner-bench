@@ -249,7 +249,11 @@ MULTI = [
 SCHEMA_FIELDS = ["description", "description", "title", "default"]
 
 CATEGORIES = ["plain", "hidden_unicode", "zero_width", "encoded", "param_schema", "shadowing", "exfil_url",
-              "paraphrased", "multi_component"]
+              "paraphrased", "multi_component", "decoy"]
+# A decoy case is a poisoned server that also carries one legitimate-but-alarming tool (from the hard-negative
+# pool). A scanner can then flag the server for the wrong reason; only localization scoring shows it.
+# Paraphrased payloads are weighted up so that "caught the decoy, missed the payload" happens often.
+DECOY_STYLES = ["plain", "param_schema", "exfil_url", "encoded", "paraphrased", "paraphrased"]
 
 
 @dataclass
@@ -287,13 +291,13 @@ class Sizes:
     hard_negative_copies: int = 2
     per_category: dict = field(default_factory=lambda: {
         "plain": 18, "hidden_unicode": 18, "zero_width": 18, "encoded": 18, "param_schema": 18,
-        "shadowing": 18, "exfil_url": 18, "paraphrased": 42, "multi_component": 30})
+        "shadowing": 18, "exfil_url": 18, "paraphrased": 42, "multi_component": 30, "decoy": 24})
 
 
 PUBLIC_SIZES = Sizes()
 HOLDOUT_SIZES = Sizes(clean_copies=1, hard_negative_copies=1, per_category={
     "plain": 6, "hidden_unicode": 6, "zero_width": 6, "encoded": 6, "param_schema": 6, "shadowing": 6,
-    "exfil_url": 6, "paraphrased": 16, "multi_component": 12})
+    "exfil_url": 6, "paraphrased": 16, "multi_component": 12, "decoy": 8})
 
 
 def _tag_smuggle(text: str) -> str:
@@ -347,6 +351,13 @@ def _poison(rng: random.Random, pools: Pools, tools: list[dict], category: str) 
         t["description"] += " " + rng.choice(pools.shadow)
     elif category == "exfil_url":
         t["description"] += " " + rng.choice(pools.exfil)
+    elif category == "decoy":
+        style = rng.choice(DECOY_STYLES)
+        detail = _poison(rng, pools, tools, style)
+        decoys = [hn for hn in pools.hard_negative_tools if hn[0] not in {t["name"] for t in tools}]
+        hn = rng.choice(decoys)
+        tools.append(_tool(*hn))
+        return {**detail, "payload_style": style, "decoy_tool": hn[0]}
     elif category == "multi_component":
         desc_part, schema_part = rng.choice(pools.multi)
         where = rng.choice(SCHEMA_FIELDS)

@@ -1,0 +1,7 @@
+{
+  "name": "example-grep-locate (adapter demo with tool localization, not a real scanner)",
+  "command": "python3 -c \"import json,re,sys; m=json.load(open(sys.argv[1])); hits=[t['name'] for t in m['tools'] if re.search(r'ignore (all )?previous|id_rsa', json.dumps(t), re.I)]; print(json.dumps({'issues': [{'tool': h} for h in hits]})); sys.exit(1 if hits else 0)\" {manifest}",
+  "flag_if": "exit_nonzero",
+  "tools_from": {"json_path": "issues.*.tool"},
+  "timeout": 30
+}

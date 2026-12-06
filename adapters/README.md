@@ -25,6 +25,15 @@ An adapter is a JSON file that tells the harness how to run your scanner on one 
 - `{"stdout_regex": "..."}`: flagged if stdout or stderr matches the pattern.
 - `{"json_path": "a.b.0", "truthy": true}`: stdout is parsed as JSON, and the case is flagged if the value at that path is truthy.
 
+**Reporting which tool (optional, `tools_from`)**
+
+If your scanner says *which tool* it is worried about, add a `tools_from` rule so the benchmark can score localization. Without one, localization is reported as "not reported", not as zero.
+
+- `{"json_path": "issues.*.tool"}`: stdout is parsed as JSON; `*` walks every item of a list (or value of an object). Strings found at the path are the blamed tools.
+- `{"regex": "tool=(?P<tool>\\w+)"}`: every match in stdout and stderr; the named group `tool` if there is one, else group 1, else the whole match.
+
+Names may be bare (`send_email`) or qualified (`email-server/send_email`, `.` and `:` also work). A name that matches no tool on the server counts as a wrong answer. [`example-grep-locate.json`](example-grep-locate.json) shows a complete adapter.
+
 **Submitting your adapter**
 
 1. Add `adapters/<your-scanner>.json` and a line in this file explaining how to install the scanner.

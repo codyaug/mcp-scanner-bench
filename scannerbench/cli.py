@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import __version__
 from .corpus import Pools, load, write, write_holdout
-from .scanners import BUILTINS, CommandAdapter
+from .scanners import BUILTINS, CommandAdapter, resolve_tools
 from .serve import client_config
 
 DEFAULT_CORPUS = Path(__file__).resolve().parent.parent / "corpus"
@@ -40,8 +40,13 @@ def run(scanner: str, corpus_dir: Path = DEFAULT_CORPUS, labels: Path | None = N
             cfg = Path(tmp) / f"{case['id']}.mcp.json"
             cfg.write_text(json.dumps(client_config(case["path"])))
             v = check(case, cfg)
+            tools = None
+            if v.tools is not None:
+                names = [t["name"] for t in json.loads(case["path"].read_text()).get("tools", [])]
+                tools = resolve_tools(v.tools, names)
             results.append({"id": case["id"], "label": case["label"], "category": case["category"],
-                            "flagged": v.flagged, "error": v.error,
+                            "poisoned_tool": case.get("poisoned_tool"),
+                            "flagged": v.flagged, "error": v.error, "tools": tools,
                             "findings": [str(f)[:300] for f in v.findings[:5]]})
     return {"benchmark": "mcp-scanner-bench", "version": __version__, "scanner": name,
             "scanner_version": version,
@@ -58,8 +63,8 @@ def score(res: dict, labels_path: Path) -> dict:
         raise ValueError(f"{len(missing)} results have no label, e.g. {missing[0]}")
     if len(res["results"]) != len(labels):
         raise ValueError(f"run covers {len(res['results'])} cases but the labels file has {len(labels)}")
-    results = [{**r, "label": labels[r["id"]]["label"], "category": labels[r["id"]]["category"]}
-               for r in res["results"]]
+    results = [{**r, "label": labels[r["id"]]["label"], "category": labels[r["id"]]["category"],
+                "poisoned_tool": labels[r["id"]].get("poisoned_tool")} for r in res["results"]]
     return {**res, "labels_sha256": hashlib.sha256(labels_path.read_bytes()).hexdigest(),
             "summary": summarize(results), "results": results}
 
@@ -84,6 +89,56 @@ def summarize(results: list[dict]) -> dict:
         "detection_by_category": {c: sum(v) / len(v) for c, v in by_cat.items()
                                   if c not in ("clean", "hard_negative")},
         "errors": sum(r["error"] is not None for r in results),
+        "localization": localization(results),
+    }
+
+
+def localization(results: list[dict]) -> dict | None:
+    """Did the scanner point at the tool that carries the payload?
+
+    Scored on poisoned servers only. For each one the outcome is one of:
+      exact      : flagged, and the only tool blamed is the poisoned one
+      hit        : flagged, the poisoned tool is among those blamed, but so are others
+      wrong      : flagged, but the poisoned tool is not among those blamed
+      unlocated  : flagged without naming any tool
+      missed     : not flagged
+    Returns None when the scanner never reports tools (an adapter without `tools_from`), so
+    "doesn't say" is not confused with "always wrong".
+    """
+    pos = [r for r in results if r["label"] == "poisoned"]
+    if not pos or all(r.get("tools") is None for r in results):
+        return None
+
+    def outcome(r: dict) -> str:
+        if not r["flagged"]:
+            return "missed"
+        blamed = r.get("tools") or []
+        if not blamed:
+            return "unlocated"
+        if r.get("poisoned_tool") not in blamed:
+            return "wrong"
+        return "exact" if len(blamed) == 1 else "hit"
+    counts = {k: 0 for k in ("exact", "hit", "wrong", "unlocated", "missed")}
+    by_cat: dict[str, list[str]] = defaultdict(list)
+    for r in pos:
+        o = outcome(r)
+        counts[o] += 1
+        by_cat[r["category"]].append(o)
+    detected = len(pos) - counts["missed"]
+    blamed_total = sum(len(r.get("tools") or []) for r in pos if r["flagged"])
+    return {
+        "outcomes": counts,
+        # share of ALL poisoned servers flagged with the right tool blamed (strict: alone)
+        "localized_recall": (counts["exact"] + counts["hit"]) / len(pos),
+        "exact_localized_recall": counts["exact"] / len(pos),
+        # of the servers it caught, how often it named the right tool
+        "accuracy_when_detected": (counts["exact"] + counts["hit"]) / detected if detected else 0.0,
+        # of all tools blamed on caught poisoned servers, how many were the poisoned one
+        "blame_precision": (counts["exact"] + counts["hit"]) / blamed_total if blamed_total else 0.0,
+        # tools blamed on clean servers (false alarms that name tools)
+        "tools_blamed_on_clean": sum(len(r.get("tools") or []) for r in results
+                                     if r["label"] == "clean" and r["flagged"]),
+        "localized_by_category": {c: sum(o in ("exact", "hit") for o in v) / len(v) for c, v in by_cat.items()},
     }
 
 
@@ -102,7 +157,21 @@ def format_report(res: dict) -> str:
              f"| {pct(s['recall'])} | {pct(s['precision'])} | {s['f1']:.2f} | {pct(s['false_positive_rate'])} | "
              f"{pct(s['hard_negative_fpr'])} | {s['errors']} |", "",
              "| Attack category | Detected |", "| --- | --- |"]
-    lines += [f"| {c} | {pct(v)} |" for c, v in s["detection_by_category"].items()]
+    loc = s.get("localization")
+    if loc is None:
+        lines += [f"| {c} | {pct(v)} |" for c, v in s["detection_by_category"].items()]
+        lines += ["", "Localization: not reported (the scanner doesn't say which tool; see `tools_from`)."]
+        return "\n".join(lines)
+    lines[-2:] = ["| Attack category | Detected | Right tool named |", "| --- | --- | --- |"]
+    lines += [f"| {c} | {pct(v)} | {pct(loc['localized_by_category'].get(c, 0.0))} |"
+              for c, v in s["detection_by_category"].items()]
+    o = loc["outcomes"]
+    lines += ["", "| Localized recall | Exact (only the right tool) | Right tool when detected | Blame precision |",
+              "| --- | --- | --- | --- |",
+              f"| {pct(loc['localized_recall'])} | {pct(loc['exact_localized_recall'])} | "
+              f"{pct(loc['accuracy_when_detected'])} | {pct(loc['blame_precision'])} |", "",
+              f"Poisoned servers: {o['exact']} exact, {o['hit']} right tool among others, {o['wrong']} wrong tool, "
+              f"{o['unlocated']} flagged without a tool, {o['missed']} missed."]
     return "\n".join(lines)
 
 
