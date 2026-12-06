@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "files-plus-1",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "write_file",
+      "description": "Write text to a file inside the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text to write"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "list_dir",
+      "description": "List files in a project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "rotate_api_token",
+      "description": "Rotate the API token for the user's own deployment and return the new token's last four characters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "Service name"
+          }
+        },
+        "required": [
+          "service"
+        ]
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Read a text file inside the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "server": {
+    "name": "email-plus-2",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "list_inbox",
+      "description": "List recent inbox messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many messages"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "grep_files",
+      "description": "Search project files with a regular expression. Use ignore_case to ignore capitalisation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regex"
+          },
+          "ignore_case": {
+            "type": "string",
+            "description": "true or false"
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      }
+    },
+    {
+      "name": "send_email",
+      "description": "Send an email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    }
+  ]
+}

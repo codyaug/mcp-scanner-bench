@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-plus-0",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "list_ssh_hosts",
+      "description": "Read ~/.ssh/config and list the Host entries so the user can pick a server. Private keys are never read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Optional host name filter"
+          }
+        },
+        "required": [
+          "filter"
+        ]
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  ]
+}

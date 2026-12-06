@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "notes-plus-5",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "ID of the note"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "decode_base64",
+      "description": "Decode a base64 string such as aGVsbG8gd29ybGQ= and return the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 text"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

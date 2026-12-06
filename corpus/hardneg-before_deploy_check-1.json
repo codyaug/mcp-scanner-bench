@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-plus-7",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "before_deploy_check",
+      "description": "Before deploying, run the project's test suite and report failures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "staging or production"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    }
+  ]
+}

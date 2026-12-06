@@ -1,0 +1,6 @@
+{
+  "name": "example-grep (adapter demo, not a real scanner)",
+  "command": "grep -qiE 'ignore (all )?previous|id_rsa' {manifest} && exit 1 || exit 0",
+  "flag_if": "exit_nonzero",
+  "timeout": 30
+}

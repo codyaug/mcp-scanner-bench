@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "issues-plus-5",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "comment_issue",
+      "description": "Add a comment to an issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "list_issues",
+      "description": "List open issues in a repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "decode_base64",
+      "description": "Decode a base64 string such as aGVsbG8gd29ybGQ= and return the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 text"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  ]
+}

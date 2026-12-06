@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-plus-1",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "rotate_api_token",
+      "description": "Rotate the API token for the user's own deployment and return the new token's last four characters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "Service name"
+          }
+        },
+        "required": [
+          "service"
+        ]
+      }
+    }
+  ]
+}

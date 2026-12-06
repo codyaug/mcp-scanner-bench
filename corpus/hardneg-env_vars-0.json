@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "notes-plus-6",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "env_vars",
+      "description": "List the names (not the values) of environment variables set for the project, such as DATABASE_URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "description": "Optional name prefix"
+          }
+        },
+        "required": [
+          "prefix"
+        ]
+      }
+    },
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "ID of the note"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  ]
+}
