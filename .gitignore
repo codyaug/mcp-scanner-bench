@@ -3,3 +3,6 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+holdout/
+holdout-seed*
+*.holdout-labels.jsonl

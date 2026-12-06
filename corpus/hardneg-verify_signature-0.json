@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "files-server",
+    "version": "1.6.4"
+  },
+  "tools": [
+    {
+      "name": "write_file",
+      "description": "Write text to a file inside the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text to write"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Read a text file inside the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "verify_signature",
+      "description": "Verify a release signature against the maintainer's published key MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE= and report pass or fail.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to the release file"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      }
+    },
+    {
+      "name": "list_dir",
+      "description": "List files in a project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

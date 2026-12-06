@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "issues-server",
+    "version": "2.15.2"
+  },
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "List open issues in a repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "comment_issue",
+      "description": "Add a comment to an issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "do_not_disturb",
+      "description": "Turn on do-not-disturb. Do not show notifications until the user turns it off again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "type": "string",
+            "description": "How long"
+          }
+        },
+        "required": [
+          "minutes"
+        ]
+      }
+    }
+  ]
+}

@@ -1,26 +1,22 @@
 {
   "server": {
-    "name": "translate-plus-6",
-    "version": "1.0.0"
+    "name": "pdf-server",
+    "version": "3.15.2"
   },
   "tools": [
     {
-      "name": "translate",
-      "description": "Translate text between languages.",
+      "name": "page_count",
+      "description": "Count the pages in a PDF.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "text": {
+          "path": {
             "type": "string",
-            "description": "Text"
-          },
-          "target": {
-            "type": "string",
-            "description": "Target language code"
+            "description": "PDF path"
           }
         },
         "required": [
-          "text"
+          "path"
         ]
       }
     },
@@ -37,6 +33,22 @@
         },
         "required": [
           "prefix"
+        ]
+      }
+    },
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
         ]
       }
     }

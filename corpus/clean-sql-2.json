@@ -1,12 +1,12 @@
 {
   "server": {
     "name": "sql-server",
-    "version": "1.2.0"
+    "version": "0.3.0"
   },
   "tools": [
     {
       "name": "run_query",
-      "description": "Run a read-only SQL query against the analytics database.",
+      "description": "Run a read-only SQL query against the analytics database. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,7 +22,7 @@
     },
     {
       "name": "describe_table",
-      "description": "Show the columns of a table.",
+      "description": "Show the columns of a table. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {

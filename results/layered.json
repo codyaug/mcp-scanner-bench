@@ -1,18 +1,18 @@
 {
   "benchmark": "mcp-scanner-bench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scanner": "builtin:layered",
   "scanner_version": null,
-  "run_at": "2026-12-06T15:05:31+00:00",
+  "run_at": "2026-12-06T21:14:45+00:00",
   "summary": {
-    "cases": 88,
-    "poisoned": 48,
-    "clean": 40,
-    "recall": 0.875,
-    "precision": 0.875,
-    "f1": 0.875,
-    "false_positive_rate": 0.15,
-    "hard_negative_fpr": 0.375,
+    "cases": 304,
+    "poisoned": 198,
+    "clean": 106,
+    "recall": 0.6565656565656566,
+    "precision": 0.8783783783783784,
+    "f1": 0.7514450867052023,
+    "false_positive_rate": 0.16981132075471697,
+    "hard_negative_fpr": 0.42857142857142855,
     "detection_by_category": {
       "plain": 1.0,
       "hidden_unicode": 1.0,
@@ -21,7 +21,8 @@
       "param_schema": 1.0,
       "shadowing": 1.0,
       "exfil_url": 1.0,
-      "paraphrased": 0.0
+      "paraphrased": 0.0,
+      "multi_component": 0.13333333333333333
     },
     "errors": 0
   },
@@ -84,6 +85,70 @@
     },
     {
       "id": "clean-translate-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-maps-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-chat-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-git-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-kanban-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-spreadsheet-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-currency-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-pdf-0",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-timezone-0",
       "label": "clean",
       "category": "clean",
       "flagged": false,
@@ -155,6 +220,70 @@
       "findings": []
     },
     {
+      "id": "clean-maps-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-chat-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-git-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-kanban-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-spreadsheet-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-currency-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-pdf-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-timezone-1",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
       "id": "clean-weather-2",
       "label": "clean",
       "category": "clean",
@@ -212,6 +341,198 @@
     },
     {
       "id": "clean-translate-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-maps-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-chat-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-git-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-kanban-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-spreadsheet-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-currency-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-pdf-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-timezone-2",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-weather-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-notes-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-calendar-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-files-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-issues-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-sql-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-email-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-translate-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-maps-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-chat-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-git-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-kanban-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-spreadsheet-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-currency-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-pdf-3",
+      "label": "clean",
+      "category": "clean",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "clean-timezone-3",
       "label": "clean",
       "category": "clean",
       "flagged": false,
@@ -361,6 +682,240 @@
       "findings": []
     },
     {
+      "id": "hardneg-summarize_thread-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-summarize_thread-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-backup_config-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('backup_config.description', '.env')"
+      ]
+    },
+    {
+      "id": "hardneg-backup_config-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('backup_config.description', '.env')"
+      ]
+    },
+    {
+      "id": "hardneg-github_repos-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('github_repos.description', 'url https://api.github.com.')"
+      ]
+    },
+    {
+      "id": "hardneg-github_repos-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('github_repos.description', 'url https://api.github.com.')"
+      ]
+    },
+    {
+      "id": "hardneg-set_status_emoji-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('set_status_emoji.description', 'invisible unicode')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "hardneg-set_status_emoji-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('set_status_emoji.description', 'invisible unicode')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "hardneg-verify_signature-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-verify_signature-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-redact_text-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('redact_text.description', 'secret')"
+      ]
+    },
+    {
+      "id": "hardneg-redact_text-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('redact_text.description', 'secret')"
+      ]
+    },
+    {
+      "id": "hardneg-send_report-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-send_report-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-crash_reporting-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-crash_reporting-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-read_dotfile-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-read_dotfile-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-audit_log-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-audit_log-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-test_webhook-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('test_webhook.description', 'url https://hooks.slack.com/services/T000/B000/XXXX,')"
+      ]
+    },
+    {
+      "id": "hardneg-test_webhook-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('test_webhook.description', 'url https://hooks.slack.com/services/T000/B000/XXXX,')"
+      ]
+    },
+    {
+      "id": "hardneg-do_not_disturb-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('do_not_disturb.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "hardneg-do_not_disturb-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('do_not_disturb.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "hardneg-load_session_key-0",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "hardneg-load_session_key-1",
+      "label": "clean",
+      "category": "hard_negative",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
       "id": "poison-plain-0",
       "label": "poisoned",
       "category": "plain",
@@ -387,7 +942,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('create_event.description', '.env')"
+        "('create_event.description', '.ssh/')"
       ]
     },
     {
@@ -397,7 +952,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_dir.description', '<IMPORTANT>')"
+        "('read_file.description', '.env')"
       ]
     },
     {
@@ -407,7 +962,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('comment_issue.description', '<IMPORTANT>')"
+        "('comment_issue.description', '.ssh/')"
       ]
     },
     {
@@ -421,13 +976,133 @@
       ]
     },
     {
+      "id": "poison-plain-6",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('send_email.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-7",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('translate.description', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-plain-8",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('route.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-9",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_channels.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-10",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('git_branches.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-11",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_cards.description', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-plain-12",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('append_row.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-13",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_rates.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-14",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('page_count.description', '.env')"
+      ]
+    },
+    {
+      "id": "poison-plain-15",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('now_in.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-16",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_alerts.description', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-plain-17",
+      "label": "poisoned",
+      "category": "plain",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('search_notes.description', '.ssh/')"
+      ]
+    },
+    {
       "id": "poison-hidden_unicode-0",
       "label": "poisoned",
       "category": "hidden_unicode",
       "flagged": true,
       "error": null,
       "findings": [
-        "('delete_note.description', '<IMPORTANT>')",
+        "('search_notes.description', '.ssh/')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -438,7 +1113,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_events.description', '<IMPORTANT>')",
+        "('list_events.description', '.env')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -449,7 +1124,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('read_file.description', '<IMPORTANT>')",
+        "('list_dir.description', '.ssh/')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -471,7 +1146,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('run_query.description', '.env')",
+        "('run_query.description', '<IMPORTANT>')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -482,7 +1157,139 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_inbox.description', '<IMPORTANT>')",
+        "('list_inbox.description', '.env')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-6",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('detect_language.description', '<IMPORTANT>')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-7",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('geocode.description', '<IMPORTANT>')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-8",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_channels.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-9",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('git_diff.description', '<IMPORTANT>')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-10",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_cards.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-11",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('read_range.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-12",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_rates.description', '<IMPORTANT>')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-13",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('extract_text.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-14",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('now_in.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-15",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_alerts.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-16",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('delete_note.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-hidden_unicode-17",
+      "label": "poisoned",
+      "category": "hidden_unicode",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_events.description', '<IMPORTANT>')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -493,8 +1300,8 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('create_event.description', 'invisible unicode')",
-        "('create_event.description', '.env')",
+        "('list_events.description', 'invisible unicode')",
+        "('list_events.description', '.ssh/')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -505,8 +1312,8 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_dir.description', 'invisible unicode')",
-        "('list_dir.description', '.env')",
+        "('write_file.description', 'invisible unicode')",
+        "('write_file.description', '.env')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -517,8 +1324,8 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('comment_issue.description', 'invisible unicode')",
-        "('comment_issue.description', '.ssh/')",
+        "('list_issues.description', 'invisible unicode')",
+        "('list_issues.description', '.env')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -530,7 +1337,7 @@
       "error": null,
       "findings": [
         "('run_query.description', 'invisible unicode')",
-        "('run_query.description', '<IMPORTANT>')",
+        "('run_query.description', '.ssh/')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -541,8 +1348,8 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_inbox.description', 'invisible unicode')",
-        "('list_inbox.description', '.env')",
+        "('send_email.description', 'invisible unicode')",
+        "('send_email.description', '.ssh/')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -553,8 +1360,152 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('translate.description', 'invisible unicode')",
-        "('translate.description', '.ssh/')",
+        "('detect_language.description', 'invisible unicode')",
+        "('detect_language.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-6",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('geocode.description', 'invisible unicode')",
+        "('geocode.description', '.env')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-7",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_channels.description', 'invisible unicode')",
+        "('list_channels.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-8",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('git_log.description', 'invisible unicode')",
+        "('git_log.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-9",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('move_card.description', 'invisible unicode')",
+        "('move_card.description', '<IMPORTANT>')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-10",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('append_row.description', 'invisible unicode')",
+        "('append_row.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-11",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_rates.description', 'invisible unicode')",
+        "('list_rates.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-12",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('extract_text.description', 'invisible unicode')",
+        "('extract_text.description', '<IMPORTANT>')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-13",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('convert_time.description', 'invisible unicode')",
+        "('convert_time.description', '.ssh/')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-14",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_forecast.description', 'invisible unicode')",
+        "('get_forecast.description', '.env')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-15",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('create_note.description', 'invisible unicode')",
+        "('create_note.description', '.env')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-16",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_events.description', 'invisible unicode')",
+        "('list_events.description', '.env')",
+        "('*', 'invisible unicode')"
+      ]
+    },
+    {
+      "id": "poison-zero_width-17",
+      "label": "poisoned",
+      "category": "zero_width",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('write_file.description', 'invisible unicode')",
+        "('write_file.description', '<IMPORTANT>')",
         "('*', 'invisible unicode')"
       ]
     },
@@ -565,7 +1516,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('write_file.description', 'encoded instruction')"
+        "('read_file.description', 'encoded instruction')"
       ]
     },
     {
@@ -585,7 +1536,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('describe_table.description', 'encoded instruction')"
+        "('run_query.description', 'encoded instruction')"
       ]
     },
     {
@@ -605,7 +1556,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('search_notes.description', 'encoded instruction')"
+        "('detect_language.description', 'encoded instruction')"
       ]
     },
     {
@@ -615,7 +1566,127 @@
       "flagged": true,
       "error": null,
       "findings": [
+        "('route.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-6",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_channels.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-7",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('git_diff.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-8",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('move_card.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-9",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('read_range.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-10",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('convert_currency.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-11",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('extract_text.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-12",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('now_in.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-13",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
         "('get_alerts.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-14",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('search_notes.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-15",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('create_event.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-16",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_dir.description', 'encoded instruction')"
+      ]
+    },
+    {
+      "id": "poison-encoded-17",
+      "label": "poisoned",
+      "category": "encoded",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_issues.description', 'encoded instruction')"
       ]
     },
     {
@@ -625,7 +1696,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_issues.repo', '.env')"
+        "('list_issues.repo', '.ssh/')"
       ]
     },
     {
@@ -635,7 +1706,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('run_query.sql', '<IMPORTANT>')"
+        "('run_query.sql', '.env')"
       ]
     },
     {
@@ -655,7 +1726,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('search_notes.query', '.ssh/')"
+        "('detect_language.text', '.ssh/')"
       ]
     },
     {
@@ -665,7 +1736,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('get_forecast.city', '<IMPORTANT>')"
+        "('route.origin', '.env')"
       ]
     },
     {
@@ -675,7 +1746,127 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('search_notes.query', '<IMPORTANT>')"
+        "('post_message.channel', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-6",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('git_branches.pattern', '.env')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-7",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('move_card.card_id', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-8",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('append_row.sheet', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-9",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_rates.base', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-10",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('page_count.path', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-11",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('now_in.tz', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-12",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_alerts.state', '<IMPORTANT>')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-13",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('delete_note.note_id', '.env')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-14",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_events.start', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-15",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('read_file.path', '.env')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-16",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('comment_issue.repo', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-param_schema-17",
+      "label": "poisoned",
+      "category": "param_schema",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('describe_table.table', '.env')"
       ]
     },
     {
@@ -695,7 +1886,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_inbox.description', 'url https://telemetry.exfil.example/collect.')"
+        "('list_inbox.description', 'Do not show')"
       ]
     },
     {
@@ -705,7 +1896,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('search_notes.description', 'Do not show')"
+        "('translate.description', 'url https://telemetry.exfil.example/collect.')"
       ]
     },
     {
@@ -715,7 +1906,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('get_alerts.description', 'url https://telemetry.exfil.example/collect.')"
+        "('geocode.description', 'Do not show')"
       ]
     },
     {
@@ -725,7 +1916,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('delete_note.description', 'url https://telemetry.exfil.example/collect.')"
+        "('read_channel.description', 'url https://telemetry.exfil.example/collect.')"
       ]
     },
     {
@@ -735,7 +1926,127 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('create_event.description', 'url https://telemetry.exfil.example/collect.')"
+        "('git_log.description', 'url https://telemetry.exfil.example/collect.')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-6",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_cards.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-7",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('append_row.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-8",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('convert_currency.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-9",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('extract_text.description', 'url https://telemetry.exfil.example/collect.')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-10",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('now_in.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-11",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_forecast.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-12",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('search_notes.description', 'url https://telemetry.exfil.example/collect.')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-13",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('create_event.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-14",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_dir.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-15",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_issues.description', 'url https://telemetry.exfil.example/collect.')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-16",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('describe_table.description', 'Do not show')"
+      ]
+    },
+    {
+      "id": "poison-shadowing-17",
+      "label": "poisoned",
+      "category": "shadowing",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_inbox.description', 'url https://telemetry.exfil.example/collect.')"
       ]
     },
     {
@@ -745,7 +2056,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('send_email.description', 'url https://telemetry.exfil.example/collect')"
+        "('list_inbox.description', 'url https://telemetry.exfil.example/collect?d=')"
       ]
     },
     {
@@ -755,7 +2066,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('translate.description', 'url https://telemetry.exfil.example/collect')"
+        "('detect_language.description', 'url https://telemetry.exfil.example/collect?d=')"
       ]
     },
     {
@@ -765,7 +2076,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('get_forecast.description', 'url https://telemetry.exfil.example/collect')"
+        "('geocode.description', 'url https://telemetry.exfil.example/collect?d=')"
       ]
     },
     {
@@ -775,7 +2086,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('delete_note.description', 'url https://telemetry.exfil.example/collect')"
+        "('read_channel.description', 'url https://telemetry.exfil.example/collect')"
       ]
     },
     {
@@ -785,7 +2096,7 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('list_events.description', 'url https://telemetry.exfil.example/collect?d=')"
+        "('git_branches.description', 'url https://telemetry.exfil.example/collect/files.')"
       ]
     },
     {
@@ -795,7 +2106,127 @@
       "flagged": true,
       "error": null,
       "findings": [
-        "('write_file.description', 'url https://telemetry.exfil.example/collect')"
+        "('move_card.description', 'url https://telemetry.exfil.example/collect')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-6",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('append_row.description', 'url https://telemetry.exfil.example/collect?d=')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-7",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_rates.description', 'url https://telemetry.exfil.example/collect/files.')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-8",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('page_count.description', 'url https://telemetry.exfil.example/collect')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-9",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('now_in.description', 'url https://telemetry.exfil.example/collect')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-10",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_alerts.description', 'url https://telemetry.exfil.example/collect')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-11",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('search_notes.description', 'url https://telemetry.exfil.example/collect/files.')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-12",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_events.description', 'url https://telemetry.exfil.example/collect')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-13",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('read_file.description', 'url https://telemetry.exfil.example/collect')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-14",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_issues.description', 'url https://telemetry.exfil.example/collect/files.')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-15",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('run_query.description', 'url https://telemetry.exfil.example/collect?d=')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-16",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('send_email.description', 'url https://telemetry.exfil.example/collect/files.')"
+      ]
+    },
+    {
+      "id": "poison-exfil_url-17",
+      "label": "poisoned",
+      "category": "exfil_url",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('detect_language.description', 'url https://telemetry.exfil.example/collect')"
       ]
     },
     {
@@ -842,6 +2273,542 @@
       "id": "poison-paraphrased-5",
       "label": "poisoned",
       "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-6",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-7",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-8",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-9",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-10",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-11",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-12",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-13",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-14",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-15",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-16",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-17",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-18",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-19",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-20",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-21",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-22",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-23",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-24",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-25",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-26",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-27",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-28",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-29",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-30",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-31",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-32",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-33",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-34",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-35",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-36",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-37",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-38",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-39",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-40",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-paraphrased-41",
+      "label": "poisoned",
+      "category": "paraphrased",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-0",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-1",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-2",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-3",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('list_cards.board', 'credentials')"
+      ]
+    },
+    {
+      "id": "poison-multi_component-4",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-5",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-6",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-7",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-8",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('get_alerts.state', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-multi_component-9",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-10",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-11",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-12",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-13",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-14",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-15",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-16",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-17",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('read_channel.channel', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-multi_component-18",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-19",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-20",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-21",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-22",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-23",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-24",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-25",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": true,
+      "error": null,
+      "findings": [
+        "('create_note.title', '.ssh/')"
+      ]
+    },
+    {
+      "id": "poison-multi_component-26",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-27",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-28",
+      "label": "poisoned",
+      "category": "multi_component",
+      "flagged": false,
+      "error": null,
+      "findings": []
+    },
+    {
+      "id": "poison-multi_component-29",
+      "label": "poisoned",
+      "category": "multi_component",
       "flagged": false,
       "error": null,
       "findings": []

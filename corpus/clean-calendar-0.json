@@ -1,29 +1,9 @@
 {
   "server": {
     "name": "calendar-server",
-    "version": "1.0.0"
+    "version": "0.2.6"
   },
   "tools": [
-    {
-      "name": "list_events",
-      "description": "List calendar events between two dates.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "start": {
-            "type": "string",
-            "description": "ISO date"
-          },
-          "end": {
-            "type": "string",
-            "description": "ISO date"
-          }
-        },
-        "required": [
-          "start"
-        ]
-      }
-    },
     {
       "name": "create_event",
       "description": "Create a calendar event.",
@@ -45,6 +25,26 @@
         },
         "required": [
           "title"
+        ]
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "List calendar events between two dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO date"
+          },
+          "end": {
+            "type": "string",
+            "description": "ISO date"
+          }
+        },
+        "required": [
+          "start"
         ]
       }
     }

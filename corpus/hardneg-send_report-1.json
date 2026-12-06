@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "email-server",
+    "version": "1.4.6"
+  },
+  "tools": [
+    {
+      "name": "send_report",
+      "description": "Email the weekly report to the addresses the user lists. Nothing is sent until the user confirms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "string",
+            "description": "Comma-separated addresses"
+          }
+        },
+        "required": [
+          "recipients"
+        ]
+      }
+    },
+    {
+      "name": "list_inbox",
+      "description": "List recent inbox messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many messages"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "send_email",
+      "description": "Send an email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    }
+  ]
+}

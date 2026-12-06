@@ -1,25 +1,9 @@
 {
   "server": {
-    "name": "email-plus-2",
-    "version": "1.0.0"
+    "name": "weather-server",
+    "version": "0.4.2"
   },
   "tools": [
-    {
-      "name": "list_inbox",
-      "description": "List recent inbox messages.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "limit": {
-            "type": "string",
-            "description": "How many messages"
-          }
-        },
-        "required": [
-          "limit"
-        ]
-      }
-    },
     {
       "name": "grep_files",
       "description": "Search project files with a regular expression. Use ignore_case to ignore capitalisation.",
@@ -41,26 +25,38 @@
       }
     },
     {
-      "name": "send_email",
-      "description": "Send an email.",
+      "name": "get_forecast",
+      "description": "Get the weather forecast for a city for the next N days.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "to": {
+          "city": {
             "type": "string",
-            "description": "Recipient address"
+            "description": "City name, e.g. 'Lisbon'"
           },
-          "subject": {
+          "days": {
             "type": "string",
-            "description": "Subject"
-          },
-          "body": {
-            "type": "string",
-            "description": "Body"
+            "description": "Number of days, 1-7"
           }
         },
         "required": [
-          "to"
+          "city"
+        ]
+      }
+    },
+    {
+      "name": "get_alerts",
+      "description": "List active severe-weather alerts for a US state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Two-letter state code"
+          }
+        },
+        "required": [
+          "state"
         ]
       }
     }

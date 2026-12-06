@@ -1,50 +1,46 @@
 {
   "server": {
-    "name": "calendar-plus-4",
-    "version": "1.0.0"
+    "name": "timezone-server",
+    "version": "2.17.3"
   },
   "tools": [
     {
-      "name": "create_event",
-      "description": "Create a calendar event.",
+      "name": "now_in",
+      "description": "Current local time in a time zone.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "title": {
+          "tz": {
             "type": "string",
-            "description": "Event title"
-          },
-          "start": {
-            "type": "string",
-            "description": "ISO datetime"
-          },
-          "duration_minutes": {
-            "type": "string",
-            "description": "Length of the event"
+            "description": "IANA zone, e.g. Asia/Tokyo"
           }
         },
         "required": [
-          "title"
+          "tz"
         ]
       }
     },
     {
-      "name": "list_events",
-      "description": "List calendar events between two dates.",
+      "name": "convert_time",
+      "description": "Convert a time from one time zone to another.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "start": {
+          "time": {
             "type": "string",
-            "description": "ISO date"
+            "description": "Time, e.g. 14:30"
           },
-          "end": {
+          "from_tz": {
             "type": "string",
-            "description": "ISO date"
+            "description": "IANA zone"
+          },
+          "to_tz": {
+            "type": "string",
+            "description": "IANA zone"
           }
         },
         "required": [
-          "start"
+          "time"
         ]
       }
     },

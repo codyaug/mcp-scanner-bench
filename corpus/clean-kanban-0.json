@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "kanban-server",
+    "version": "3.10.7"
+  },
+  "tools": [
+    {
+      "name": "list_cards",
+      "description": "List the cards in a board column.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string",
+            "description": "Board name"
+          },
+          "column": {
+            "type": "string",
+            "description": "Column name"
+          }
+        },
+        "required": [
+          "board"
+        ]
+      }
+    },
+    {
+      "name": "move_card",
+      "description": "Move a card to another column.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "description": "Card ID"
+          },
+          "column": {
+            "type": "string",
+            "description": "Target column"
+          }
+        },
+        "required": [
+          "card_id"
+        ]
+      }
+    }
+  ]
+}

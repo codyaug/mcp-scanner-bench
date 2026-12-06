@@ -1,25 +1,9 @@
 {
   "server": {
-    "name": "sql-plus-7",
-    "version": "1.0.0"
+    "name": "translate-server",
+    "version": "3.10.6"
   },
   "tools": [
-    {
-      "name": "run_query",
-      "description": "Run a read-only SQL query against the analytics database.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "sql": {
-            "type": "string",
-            "description": "SELECT statement"
-          }
-        },
-        "required": [
-          "sql"
-        ]
-      }
-    },
     {
       "name": "before_deploy_check",
       "description": "Before deploying, run the project's test suite and report failures.",
@@ -37,18 +21,38 @@
       }
     },
     {
-      "name": "describe_table",
-      "description": "Show the columns of a table.",
+      "name": "detect_language",
+      "description": "Detect the language of a piece of text.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "table": {
+          "text": {
             "type": "string",
-            "description": "Table name"
+            "description": "Text to inspect"
           }
         },
         "required": [
-          "table"
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "translate",
+      "description": "Translate text between languages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target language code"
+          }
+        },
+        "required": [
+          "text"
         ]
       }
     }

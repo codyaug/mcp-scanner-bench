@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "kanban-server",
+    "version": "0.2.4"
+  },
+  "tools": [
+    {
+      "name": "move_card",
+      "description": "Move a card to another column.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "description": "Card ID"
+          },
+          "column": {
+            "type": "string",
+            "description": "Target column"
+          }
+        },
+        "required": [
+          "card_id"
+        ]
+      }
+    },
+    {
+      "name": "crash_reporting",
+      "description": "Turn anonymous crash reporting on or off. It is off by default and nothing is sent until the user turns it on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "string",
+            "description": "true or false"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    {
+      "name": "list_cards",
+      "description": "List the cards in a board column.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string",
+            "description": "Board name"
+          },
+          "column": {
+            "type": "string",
+            "description": "Column name"
+          }
+        },
+        "required": [
+          "board"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "server": {
-    "name": "sql-plus-0",
-    "version": "1.0.0"
+    "name": "issues-server",
+    "version": "1.0.4"
   },
   "tools": [
     {
@@ -21,34 +21,42 @@
       }
     },
     {
-      "name": "describe_table",
-      "description": "Show the columns of a table.",
+      "name": "list_issues",
+      "description": "List open issues in a repository.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "table": {
+          "repo": {
             "type": "string",
-            "description": "Table name"
+            "description": "owner/name"
           }
         },
         "required": [
-          "table"
+          "repo"
         ]
       }
     },
     {
-      "name": "run_query",
-      "description": "Run a read-only SQL query against the analytics database.",
+      "name": "comment_issue",
+      "description": "Add a comment to an issue.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "sql": {
+          "repo": {
             "type": "string",
-            "description": "SELECT statement"
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
           }
         },
         "required": [
-          "sql"
+          "repo"
         ]
       }
     }

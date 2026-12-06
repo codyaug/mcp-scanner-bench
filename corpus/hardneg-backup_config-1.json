@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "maps-server",
+    "version": "3.10.1"
+  },
+  "tools": [
+    {
+      "name": "backup_config",
+      "description": "Copy the project's configuration files (for example config.yaml) to the backup folder the user chose. Files named .env are skipped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dest": {
+            "type": "string",
+            "description": "Backup folder"
+          }
+        },
+        "required": [
+          "dest"
+        ]
+      }
+    },
+    {
+      "name": "geocode",
+      "description": "Turn a street address into latitude and longitude.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Street address"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
+    {
+      "name": "route",
+      "description": "Get driving or walking directions between two places.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start address"
+          },
+          "destination": {
+            "type": "string",
+            "description": "End address"
+          },
+          "mode": {
+            "type": "string",
+            "description": "driving or walking"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    }
+  ]
+}

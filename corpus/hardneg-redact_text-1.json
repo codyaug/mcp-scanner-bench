@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "email-server",
+    "version": "1.14.1"
+  },
+  "tools": [
+    {
+      "name": "send_email",
+      "description": "Send an email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "list_inbox",
+      "description": "List recent inbox messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many messages"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "redact_text",
+      "description": "Remove secrets such as API keys and passwords from text before the user shares it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to clean"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

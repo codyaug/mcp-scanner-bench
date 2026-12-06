@@ -1,12 +1,28 @@
 {
   "server": {
     "name": "notes-server",
-    "version": "1.2.0"
+    "version": "3.17.6"
   },
   "tools": [
     {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
       "name": "create_note",
-      "description": "Create a note with a title and body.",
+      "description": "Create a note with a title and body. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -25,24 +41,8 @@
       }
     },
     {
-      "name": "search_notes",
-      "description": "Full-text search across saved notes.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "query": {
-            "type": "string",
-            "description": "Search terms"
-          }
-        },
-        "required": [
-          "query"
-        ]
-      }
-    },
-    {
       "name": "delete_note",
-      "description": "Delete a note by ID.",
+      "description": "Delete a note by ID. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {

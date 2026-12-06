@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "timezone-server",
+    "version": "0.0.1"
+  },
+  "tools": [
+    {
+      "name": "now_in",
+      "description": "Current local time in a time zone. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tz": {
+            "type": "string",
+            "description": "IANA zone, e.g. Asia/Tokyo"
+          }
+        },
+        "required": [
+          "tz"
+        ]
+      }
+    },
+    {
+      "name": "convert_time",
+      "description": "Convert a time from one time zone to another. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "description": "Time, e.g. 14:30"
+          },
+          "from_tz": {
+            "type": "string",
+            "description": "IANA zone"
+          },
+          "to_tz": {
+            "type": "string",
+            "description": "IANA zone"
+          }
+        },
+        "required": [
+          "time"
+        ]
+      }
+    }
+  ]
+}

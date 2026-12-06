@@ -1,12 +1,12 @@
 {
   "server": {
     "name": "calendar-server",
-    "version": "1.2.0"
+    "version": "3.12.1"
   },
   "tools": [
     {
       "name": "list_events",
-      "description": "List calendar events between two dates.",
+      "description": "List calendar events between two dates. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -26,7 +26,7 @@
     },
     {
       "name": "create_event",
-      "description": "Create a calendar event.",
+      "description": "Create a calendar event. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {

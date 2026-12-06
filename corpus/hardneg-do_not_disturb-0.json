@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "notes-server",
+    "version": "2.7.1"
+  },
+  "tools": [
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "ID of the note"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "do_not_disturb",
+      "description": "Turn on do-not-disturb. Do not show notifications until the user turns it off again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "type": "string",
+            "description": "How long"
+          }
+        },
+        "required": [
+          "minutes"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-server",
+    "version": "3.2.7"
+  },
+  "tools": [
+    {
+      "name": "audit_log",
+      "description": "Record each tool call in a local audit log so the user can review what the assistant did. The log never leaves the machine.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "Entries to show"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  ]
+}

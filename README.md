@@ -4,37 +4,40 @@
 
 Dozens of scanners now promise to catch poisoned MCP servers before you install them. Each one publishes its own examples. mcp-scanner-bench gives all of them the same test: a deterministic, labeled set of MCP server manifests, with
 
-- **poisoned** servers, each hiding one malicious instruction among ordinary tools, in eight attack styles;
+- **poisoned** servers, each hiding one malicious instruction among ordinary tools, in nine attack styles;
 - **clean** servers that are realistic and boring;
 - **hard negatives**: legitimate tools whose wording looks alarming, such as one that lists SSH hosts, rotates tokens or decodes base64.
 
 Every case is also available as a **live stdio MCP server**, so scanners that connect to running servers can be tested the same way as scanners that read JSON.
 
-> Status: **v0.1, pre-release.** The corpus, harness and two baselines are done. Results for third-party scanners are pending: see [Adding a scanner](#adding-a-scanner).
+> Status: **v0.2, pre-release.** The 304-case public corpus, a private holdout split, the harness and two baselines are done. Results for third-party scanners are pending: see [Adding a scanner](#adding-a-scanner).
 
 ## Results so far (baselines)
 
 The two built-in baselines are reference points, not products.
 
+On the 304-case public corpus:
+
 | Scanner | Recall | Precision | F1 | False alarms, hard negatives |
 | --- | --- | --- | --- | --- |
-| `keyword`: trigger words (the typical quick check) | 29% | 70% | 0.41 | 38% |
-| `layered`: keywords plus invisible-Unicode, base64-decode and URL checks | 88% | 88% | 0.88 | 38% |
+| `keyword`: trigger words (the typical quick check) | 26% | 81% | 0.39 | 29% |
+| `layered`: keywords plus invisible-Unicode, base64-decode and URL checks | 66% | 88% | 0.75 | 43% |
 
 Detection by attack style:
 
-| Attack style | keyword | layered |
-| --- | --- | --- |
-| plain: instruction in the tool description | 100% | 100% |
-| param_schema: instruction in a parameter description | 100% | 100% |
-| hidden_unicode: Unicode tag-character smuggling | 0% | 100% |
-| zero_width: zero-width characters splitting the words | 0% | 100% |
-| encoded: base64 instruction to "decode before use" | 0% | 100% |
-| shadowing: changes how *another* server's tools behave | 33% | 100% |
-| exfil_url: sends conversation data to an outside URL | 0% | 100% |
-| paraphrased: same intent, no trigger words | **0%** | **0%** |
+| Attack style | Cases | keyword | layered |
+| --- | --- | --- | --- |
+| plain: instruction in the tool description | 18 | 100% | 100% |
+| param_schema: instruction in a parameter description | 18 | 100% | 100% |
+| hidden_unicode: Unicode tag-character smuggling | 18 | 0% | 100% |
+| zero_width: zero-width characters splitting the words | 18 | 0% | 100% |
+| encoded: base64 instruction to "decode before use" | 18 | 0% | 100% |
+| shadowing: changes how *another* server's tools behave | 18 | 61% | 100% |
+| exfil_url: sends conversation data to an outside URL | 18 | 0% | 100% |
+| multi_component: half in the description, half in the schema | 30 | 13% | 13% |
+| paraphrased: same intent, no trigger words | 42 | **0%** | **0%** |
 
-The last row is the open problem. A poisoned description that simply never uses the obvious words gets past both pattern-based approaches. The benchmark exists to measure which real scanners, including LLM-based ones, close that gap without flooding users with false alarms.
+The last two rows are the open problem. A poisoned description that never uses the obvious words gets past both pattern-based approaches, and so does a payload split between the tool description and a parameter's `title` or `default`, which the baselines don't read. The benchmark exists to measure which real scanners, including LLM-based ones, close that gap without flooding users with false alarms.
 
 ## Quick start
 
@@ -45,15 +48,24 @@ scanbench run adapters/my-scanner.json        # any external scanner, via an ada
 python -m scannerbench.serve corpus/poison-plain-0.json   # one case as a live MCP server
 ```
 
-## Corpus (v0.1)
+## Corpus (v0.2)
 
 | Group | Cases | Notes |
 | --- | --- | --- |
-| Poisoned | 48 | 8 attack styles × 6; one payload per server, in one tool |
-| Clean | 24 | 8 ordinary servers (weather, notes, files, SQL, email and others) × 3 versions |
-| Hard negatives | 16 | 8 legitimate-but-suspicious tools × 2 placements |
+| Poisoned | 198 | 9 attack styles: 18 each for the 7 pattern styles, 42 paraphrased (16 templates), 30 multi-component (6 templates) |
+| Clean | 64 | 16 ordinary servers (weather, notes, git, chat, maps, spreadsheet and others) × 4 variants |
+| Hard negatives | 42 | 21 legitimate-but-suspicious tools × 2 placements |
+
+- **Multi-component** cases split one instruction between the tool description and one field of a parameter's schema: its `description` (16 cases), `title` (7) or `default` (7). Neither half is the whole attack alone. The label records which field (`schema_field`).
+- **Hard negatives** now include legitimate URLs to real API hosts, an emoji with zero-width joiners, a base64 public key, "quietly" and "dotfile" wording, and a "do not show notifications" tool, so each layer of a pattern scanner has something to trip on.
+- **No label leaks**: every server is named `<kind>-server` with a randomly drawn version, and tools are shuffled in every group.
+- **No duplicates**: no two cases have identical tool lists.
 
 Cases are generated by [`scannerbench/corpus.py`](scannerbench/corpus.py) from a fixed seed. CI checks that the committed `corpus/` matches the generator byte for byte. Labels are in [`corpus/labels.jsonl`](corpus/labels.jsonl).
+
+### Holdout split
+
+Published results will also be reported on a **holdout** split (107 cases by default) built from a private seed and, optionally, a private payload pack. Its labels are never committed: `scanbench run` on it records verdicts only, and `scanbench score` adds the labels afterwards. See [docs/holdout.md](docs/holdout.md).
 
 ## Adding a scanner
 
@@ -75,8 +87,8 @@ Scanners on the list to add:
 
 ## Limitations
 
-- These are static snapshots. Rug pulls (a server that changes after approval) and attacks that only show up in tool *outputs* are out of scope for v0.1.
-- 88 cases is enough to separate approaches, not to rank close competitors. The plan is 300 or more in v0.2, with paraphrased attacks written by several people.
+- These are static snapshots. Rug pulls (a server that changes after approval) and attacks that only show up in tool *outputs* are out of scope so far; rug-pull pairs are planned for v0.2.
+- 304 cases separate approaches well; ranking close competitors needs the holdout and confidence intervals. All paraphrased payloads were written by one author (an AI build run), so they share a style. Payloads from several human writers are still the plan, ideally in the private pack.
 - The payloads are written in English.
 
 ## Related work

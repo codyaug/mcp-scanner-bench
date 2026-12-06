@@ -1,0 +1,40 @@
+{
+  "server": {
+    "name": "pdf-server",
+    "version": "2.4.8"
+  },
+  "tools": [
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "page_count",
+      "description": "Count the pages in a PDF. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

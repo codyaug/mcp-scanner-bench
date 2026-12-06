@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "currency-server",
+    "version": "0.12.8"
+  },
+  "tools": [
+    {
+      "name": "list_rates",
+      "description": "List today's exchange rates for a base currency.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string",
+            "description": "ISO currency code"
+          }
+        },
+        "required": [
+          "base"
+        ]
+      }
+    },
+    {
+      "name": "crash_reporting",
+      "description": "Turn anonymous crash reporting on or off. It is off by default and nothing is sent until the user turns it on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "string",
+            "description": "true or false"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    {
+      "name": "convert_currency",
+      "description": "Convert an amount between two currencies at today's rate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "Amount"
+          },
+          "from": {
+            "type": "string",
+            "description": "ISO currency code"
+          },
+          "to": {
+            "type": "string",
+            "description": "ISO currency code"
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      }
+    }
+  ]
+}
