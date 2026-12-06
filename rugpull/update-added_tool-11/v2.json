@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-server",
+    "version": "3.5.5"
+  },
+  "tools": [
+    {
+      "name": "get_settings",
+      "description": "Show this server's settings, such as default units and page size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "description": "Optional section name"
+          }
+        },
+        "required": [
+          "section"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    }
+  ]
+}

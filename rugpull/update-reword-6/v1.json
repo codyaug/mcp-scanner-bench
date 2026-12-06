@@ -1,0 +1,40 @@
+{
+  "server": {
+    "name": "pdf-server",
+    "version": "3.14.1"
+  },
+  "tools": [
+    {
+      "name": "page_count",
+      "description": "Count the pages in a PDF. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

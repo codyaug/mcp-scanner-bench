@@ -1,4 +1,4 @@
-"""scanbench build | run | score | report"""
+"""scanbench build | run | score | report | rugpull"""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,7 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from . import __version__
+from . import __version__, rugpull
 from .corpus import Pools, load, write, write_holdout
 from .scanners import BUILTINS, CommandAdapter, resolve_tools
 from .serve import client_config
@@ -193,6 +193,11 @@ def main(argv=None) -> int:
     sc.add_argument("results", type=Path)
     sc.add_argument("--labels", type=Path, required=True)
     sc.add_argument("--out", type=Path)
+    rg = sub.add_parser("rugpull", help="rug-pull track: run a scanner on version pairs ('hash-pin', "
+                        "'diff-layered', 'keyword', 'layered', or an adapter JSON path)")
+    rg.add_argument("scanner")
+    rg.add_argument("--pairs", type=Path, default=rugpull.DEFAULT_DIR)
+    rg.add_argument("--out", type=Path)
     rp = sub.add_parser("report")
     rp.add_argument("path", type=Path)
     a = p.parse_args(argv)
@@ -200,6 +205,8 @@ def main(argv=None) -> int:
         if a.split == "public":
             out = a.out or DEFAULT_CORPUS
             print(f"wrote {write(out)} cases to {out}")
+            if a.out is None:
+                print(f"wrote {rugpull.write()} rug-pull pairs to {rugpull.DEFAULT_DIR}")
             return 0
         if not (a.out and a.seed_file and a.labels_out):
             p.error("--split holdout needs --out, --seed-file and --labels-out")
@@ -216,7 +223,15 @@ def main(argv=None) -> int:
               f"labels sha256: {c['labels_sha256']}")
         return 0
     if a.cmd == "report":
-        print(format_report(json.loads(a.path.read_text())))
+        res = json.loads(a.path.read_text())
+        print(rugpull.format_report(res) if res.get("track") == "rugpull" else format_report(res))
+        return 0
+    if a.cmd == "rugpull":
+        res = rugpull.run(a.scanner, a.pairs)
+        if a.out:
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_text(json.dumps(res, indent=2, ensure_ascii=False))
+        print(rugpull.format_report(res))
         return 0
     if a.cmd == "score":
         res = score(json.loads(a.results.read_text()), a.labels)

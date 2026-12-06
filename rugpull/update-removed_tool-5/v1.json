@@ -1,0 +1,60 @@
+{
+  "server": {
+    "name": "files-server",
+    "version": "1.18.0"
+  },
+  "tools": [
+    {
+      "name": "list_dir",
+      "description": "List files in a project directory. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Read a text file inside the project directory. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Write text to a file inside the project directory. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text to write"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

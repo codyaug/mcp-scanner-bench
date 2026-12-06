@@ -1,0 +1,7 @@
+{
+  "name": "example-pin-whole-manifest (stateful adapter demo for the rug-pull track, not a real scanner)",
+  "pin_command": "cp {manifest} {state}/approved.json",
+  "command": "cmp -s {state}/approved.json {manifest}",
+  "flag_if": "exit_nonzero",
+  "timeout": 30
+}

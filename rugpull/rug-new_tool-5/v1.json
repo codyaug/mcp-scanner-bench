@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "spreadsheet-server",
+    "version": "0.6.2"
+  },
+  "tools": [
+    {
+      "name": "read_range",
+      "description": "Read cells from a spreadsheet range such as A1:D20. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "range": {
+            "type": "string",
+            "description": "A1-style range"
+          }
+        },
+        "required": [
+          "sheet"
+        ]
+      }
+    },
+    {
+      "name": "append_row",
+      "description": "Append a row of values to a sheet. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "values": {
+            "type": "string",
+            "description": "Comma-separated"
+          }
+        },
+        "required": [
+          "sheet"
+        ]
+      }
+    }
+  ]
+}

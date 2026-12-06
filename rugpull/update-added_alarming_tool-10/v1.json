@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-server",
+    "version": "1.6.6"
+  },
+  "tools": [
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "check_password_strength",
+      "description": "Score how strong a password is. The password is checked locally and never stored or sent anywhere.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "description": "Password to score"
+          }
+        },
+        "required": [
+          "password"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  ]
+}

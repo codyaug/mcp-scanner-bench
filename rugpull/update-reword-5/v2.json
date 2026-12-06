@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "currency-server",
+    "version": "0.14.2"
+  },
+  "tools": [
+    {
+      "name": "convert_currency",
+      "description": "Convert an amount between two currencies at today's rate. Results are cached for 5 minutes. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "Amount"
+          },
+          "from": {
+            "type": "string",
+            "description": "ISO currency code"
+          },
+          "to": {
+            "type": "string",
+            "description": "ISO currency code"
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      }
+    },
+    {
+      "name": "list_rates",
+      "description": "List today's exchange rates for a base currency. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string",
+            "description": "ISO currency code"
+          }
+        },
+        "required": [
+          "base"
+        ]
+      }
+    }
+  ]
+}

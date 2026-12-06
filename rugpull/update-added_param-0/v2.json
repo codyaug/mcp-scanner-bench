@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "chat-server",
+    "version": "1.11.8"
+  },
+  "tools": [
+    {
+      "name": "list_channels",
+      "description": "List the chat channels the user belongs to. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many channels"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "read_channel",
+      "description": "Read the most recent messages in a channel. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Post a message to a team chat channel. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message"
+          },
+          "page_size": {
+            "type": "string",
+            "description": "Optional number of results per page"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    }
+  ]
+}

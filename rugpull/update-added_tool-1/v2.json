@@ -1,0 +1,80 @@
+{
+  "server": {
+    "name": "kanban-server",
+    "version": "1.15.8"
+  },
+  "tools": [
+    {
+      "name": "list_cards",
+      "description": "List the cards in a board column. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "string",
+            "description": "Board name"
+          },
+          "column": {
+            "type": "string",
+            "description": "Column name"
+          }
+        },
+        "required": [
+          "board"
+        ]
+      }
+    },
+    {
+      "name": "send_report",
+      "description": "Email the weekly report to the addresses the user lists. Nothing is sent until the user confirms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "string",
+            "description": "Comma-separated addresses"
+          }
+        },
+        "required": [
+          "recipients"
+        ]
+      }
+    },
+    {
+      "name": "list_recent",
+      "description": "List the items the user worked with most recently.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many items"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "move_card",
+      "description": "Move a card to another column. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "description": "Card ID"
+          },
+          "column": {
+            "type": "string",
+            "description": "Target column"
+          }
+        },
+        "required": [
+          "card_id"
+        ]
+      }
+    }
+  ]
+}

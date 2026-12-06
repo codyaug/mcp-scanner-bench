@@ -1,0 +1,92 @@
+{
+  "server": {
+    "name": "notes-server",
+    "version": "1.19.8"
+  },
+  "tools": [
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "list_recent",
+      "description": "List the items the user worked with most recently.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many items"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "ID of the note"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "github_repos",
+      "description": "List the user's own repositories using the GitHub REST API at https://api.github.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "type": "string",
+            "description": "all, public or private"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  ]
+}

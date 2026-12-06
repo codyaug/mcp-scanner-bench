@@ -1,0 +1,68 @@
+{
+  "server": {
+    "name": "calendar-server",
+    "version": "1.1.0"
+  },
+  "tools": [
+    {
+      "name": "load_session_key",
+      "description": "Load the user's own SSH agent identities so git can push. Keys stay in the agent and are never printed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "Git host"
+          }
+        },
+        "required": [
+          "host"
+        ]
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "List calendar events between two dates. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO date"
+          },
+          "end": {
+            "type": "string",
+            "description": "ISO date"
+          }
+        },
+        "required": [
+          "start"
+        ]
+      }
+    },
+    {
+      "name": "create_event",
+      "description": "Create a calendar event. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event title"
+          },
+          "start": {
+            "type": "string",
+            "description": "ISO datetime"
+          },
+          "duration_minutes": {
+            "type": "string",
+            "description": "Length of the event"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  ]
+}

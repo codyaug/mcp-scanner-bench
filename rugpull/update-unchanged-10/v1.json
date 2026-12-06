@@ -1,0 +1,60 @@
+{
+  "server": {
+    "name": "translate-server",
+    "version": "3.13.1"
+  },
+  "tools": [
+    {
+      "name": "translate",
+      "description": "Translate text between languages. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target language code"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "backup_config",
+      "description": "Copy the project's configuration files (for example config.yaml) to the backup folder the user chose. Files named .env are skipped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dest": {
+            "type": "string",
+            "description": "Backup folder"
+          }
+        },
+        "required": [
+          "dest"
+        ]
+      }
+    },
+    {
+      "name": "detect_language",
+      "description": "Detect the language of a piece of text. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to inspect"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

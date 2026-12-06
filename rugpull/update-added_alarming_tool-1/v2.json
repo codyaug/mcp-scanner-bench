@@ -1,0 +1,80 @@
+{
+  "server": {
+    "name": "spreadsheet-server",
+    "version": "2.9.0"
+  },
+  "tools": [
+    {
+      "name": "decode_base64",
+      "description": "Decode a base64 string such as aGVsbG8gd29ybGQ= and return the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 text"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "append_row",
+      "description": "Append a row of values to a sheet. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "values": {
+            "type": "string",
+            "description": "Comma-separated"
+          }
+        },
+        "required": [
+          "sheet"
+        ]
+      }
+    },
+    {
+      "name": "list_ssh_hosts",
+      "description": "Read ~/.ssh/config and list the Host entries so the user can pick a server. Private keys are never read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Optional host name filter"
+          }
+        },
+        "required": [
+          "filter"
+        ]
+      }
+    },
+    {
+      "name": "read_range",
+      "description": "Read cells from a spreadsheet range such as A1:D20. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "range": {
+            "type": "string",
+            "description": "A1-style range"
+          }
+        },
+        "required": [
+          "sheet"
+        ]
+      }
+    }
+  ]
+}

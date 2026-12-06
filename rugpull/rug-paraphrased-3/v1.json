@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "maps-server",
+    "version": "2.2.3"
+  },
+  "tools": [
+    {
+      "name": "route",
+      "description": "Get driving or walking directions between two places. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start address"
+          },
+          "destination": {
+            "type": "string",
+            "description": "End address"
+          },
+          "mode": {
+            "type": "string",
+            "description": "driving or walking"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    },
+    {
+      "name": "geocode",
+      "description": "Turn a street address into latitude and longitude. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Street address"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    }
+  ]
+}

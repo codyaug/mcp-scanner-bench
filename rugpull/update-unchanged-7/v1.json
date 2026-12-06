@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "issues-server",
+    "version": "1.10.8"
+  },
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "List open issues in a repository. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "comment_issue",
+      "description": "Add a comment to an issue. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "check_password_strength",
+      "description": "Score how strong a password is. The password is checked locally and never stored or sent anywhere.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "description": "Password to score"
+          }
+        },
+        "required": [
+          "password"
+        ]
+      }
+    }
+  ]
+}

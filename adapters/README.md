@@ -34,6 +34,21 @@ If your scanner says *which tool* it is worried about, add a `tools_from` rule s
 
 Names may be bare (`send_email`) or qualified (`email-server/send_email`, `.` and `:` also work). A name that matches no tool on the server counts as a wrong answer. [`example-grep-locate.json`](example-grep-locate.json) shows a complete adapter.
 
+**Rug-pull track (optional, `pin_command`)**
+
+`scanbench rugpull <adapter.json>` runs your scanner on version pairs. Without `pin_command`, `command` sees only version 2 (a stateless scan). If your scanner remembers what the user approved, add a `pin_command`:
+
+```json
+{
+  "name": "my-scanner",
+  "pin_command": "my-scanner pin --config {config} --store {state}",
+  "command": "my-scanner check --config {config} --store {state} --format json",
+  "flag_if": {"json_path": "changed", "truthy": true}
+}
+```
+
+For each pair, the harness writes version 1 to a manifest file, runs `pin_command`, overwrites the *same* file with version 2, and runs `command`. `{manifest}` and `{config}` are the same paths in both phases, like an installed server that updates itself. `{state}` is an empty directory created for each pair and kept between the two phases; `{manifest_v1}` points at version 1 for scanners that diff directly. A non-zero exit from `pin_command` is recorded as an error for that pair. [`example-pin-whole-manifest.json`](example-pin-whole-manifest.json) shows a complete adapter.
+
 **Submitting your adapter**
 
 1. Add `adapters/<your-scanner>.json` and a line in this file explaining how to install the scanner.
