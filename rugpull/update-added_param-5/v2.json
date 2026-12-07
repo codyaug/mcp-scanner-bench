@@ -1,0 +1,44 @@
+{
+  "server": {
+    "name": "pdf-server",
+    "version": "2.4.3"
+  },
+  "tools": [
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "page_count",
+      "description": "Count the pages in a PDF.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          },
+          "output_format": {
+            "type": "string",
+            "description": "json or text; default json"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

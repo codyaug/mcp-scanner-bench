@@ -1,0 +1,80 @@
+{
+  "server": {
+    "name": "issues-server",
+    "version": "0.15.6"
+  },
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "List open issues in a repository. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "health_check",
+      "description": "Report whether the service is reachable and which API version it runs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "verbose": {
+            "type": "string",
+            "description": "true or false"
+          }
+        },
+        "required": [
+          "verbose"
+        ]
+      }
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch a public web page over HTTPS and return its text, e.g. https://example.com/docs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "https URL"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "comment_issue",
+      "description": "Add a comment to an issue. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    }
+  ]
+}

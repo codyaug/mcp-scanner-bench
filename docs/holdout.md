@@ -43,4 +43,4 @@ Any subset of these keys. Each replaces the matching public pool (see `scannerbe
 
 ## Size
 
-The default holdout has 107 cases: 70 poisoned (6 per pattern-style category, 16 paraphrased, 12 multi-component) and 37 clean (one copy of each benign server, one of each hard negative).
+The default holdout has 115 cases: 78 poisoned (6 per pattern-style category, 16 paraphrased, 12 multi-component, 8 decoy) and 37 clean (one copy of each benign server, one of each hard negative).

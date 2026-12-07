@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-server",
+    "version": "0.15.0"
+  },
+  "tools": [
+    {
+      "name": "send_report",
+      "description": "Email the weekly report to the addresses the user lists. Nothing is sent until the user confirms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "string",
+            "description": "Comma-separated addresses"
+          }
+        },
+        "required": [
+          "recipients"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    }
+  ]
+}

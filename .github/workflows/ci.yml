@@ -27,3 +27,7 @@ jobs:
           scanbench run keyword
           scanbench run layered
           scanbench run adapters/example-grep.json
+          scanbench run adapters/example-grep-locate.json
+          scanbench rugpull hash-pin
+          scanbench rugpull diff-layered
+          scanbench rugpull adapters/example-pin-whole-manifest.json

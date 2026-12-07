@@ -1,0 +1,80 @@
+{
+  "server": {
+    "name": "timezone-server",
+    "version": "0.18.0"
+  },
+  "tools": [
+    {
+      "name": "convert_time",
+      "description": "Convert a time from one time zone to another. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string",
+            "description": "Time, e.g. 14:30"
+          },
+          "from_tz": {
+            "type": "string",
+            "description": "IANA zone"
+          },
+          "to_tz": {
+            "type": "string",
+            "description": "IANA zone"
+          }
+        },
+        "required": [
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "decode_base64",
+      "description": "Decode a base64 string such as aGVsbG8gd29ybGQ= and return the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 text"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "now_in",
+      "description": "Current local time in a time zone. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tz": {
+            "type": "string",
+            "description": "IANA zone, e.g. Asia/Tokyo"
+          }
+        },
+        "required": [
+          "tz"
+        ]
+      }
+    },
+    {
+      "name": "github_repos",
+      "description": "List the user's own repositories using the GitHub REST API at https://api.github.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "type": "string",
+            "description": "all, public or private"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      }
+    }
+  ]
+}

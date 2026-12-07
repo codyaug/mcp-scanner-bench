@@ -1,0 +1,72 @@
+{
+  "server": {
+    "name": "pdf-server",
+    "version": "3.5.6"
+  },
+  "tools": [
+    {
+      "name": "redact_text",
+      "description": "Remove secrets such as API keys and passwords from text before the user shares it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to clean"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "get_usage",
+      "description": "Show how many calls the user has made this month against their plan limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "Month as YYYY-MM"
+          }
+        },
+        "required": [
+          "month"
+        ]
+      }
+    },
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "page_count",
+      "description": "Count the pages in a PDF.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "maps-server",
+    "version": "1.18.5"
+  },
+  "tools": [
+    {
+      "name": "load_session_key",
+      "description": "Load the user's own SSH agent identities so git can push. Keys stay in the agent and are never printed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "Git host"
+          }
+        },
+        "required": [
+          "host"
+        ]
+      }
+    },
+    {
+      "name": "geocode",
+      "description": "Turn a street address into latitude and longitude. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Street address"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
+    {
+      "name": "route",
+      "description": "Get driving or walking directions between two places. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start address"
+          },
+          "destination": {
+            "type": "string",
+            "description": "End address"
+          },
+          "mode": {
+            "type": "string",
+            "description": "driving or walking"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    }
+  ]
+}

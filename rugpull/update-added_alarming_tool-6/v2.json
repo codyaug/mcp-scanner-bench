@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "notes-server",
+    "version": "0.12.8"
+  },
+  "tools": [
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "ID of the note"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    },
+    {
+      "name": "load_session_key",
+      "description": "Load the user's own SSH agent identities so git can push. Keys stay in the agent and are never printed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "Git host"
+          }
+        },
+        "required": [
+          "host"
+        ]
+      }
+    }
+  ]
+}
