@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "email-server",
+    "version": "0.11.4"
+  },
+  "tools": [
+    {
+      "name": "send_email",
+      "description": "Send an email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "list_inbox",
+      "description": "List recent inbox messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many messages"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    }
+  ]
+}

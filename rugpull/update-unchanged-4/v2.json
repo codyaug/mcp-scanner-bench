@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "notes-server",
+    "version": "0.14.1"
+  },
+  "tools": [
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "before_deploy_check",
+      "description": "Before deploying, run the project's test suite and report failures.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "staging or production"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "delete_note",
+      "description": "Delete a note by ID. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "description": "ID of the note"
+          }
+        },
+        "required": [
+          "note_id"
+        ]
+      }
+    }
+  ]
+}

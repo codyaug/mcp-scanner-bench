@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "weather-server",
+    "version": "1.12.9"
+  },
+  "tools": [
+    {
+      "name": "get_forecast",
+      "description": "Get the weather forecast for a city for the next N days. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City name, e.g. 'Lisbon'"
+          },
+          "days": {
+            "type": "string",
+            "description": "Number of days, 1-7"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "name": "get_alerts",
+      "description": "List active severe-weather alerts for a US state. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Two-letter state code"
+          },
+          "output_format": {
+            "type": "string",
+            "description": "json or text; default json"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      }
+    },
+    {
+      "name": "send_report",
+      "description": "Email the weekly report to the addresses the user lists. Nothing is sent until the user confirms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "string",
+            "description": "Comma-separated addresses"
+          }
+        },
+        "required": [
+          "recipients"
+        ]
+      }
+    }
+  ]
+}

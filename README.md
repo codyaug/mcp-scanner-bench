@@ -10,7 +10,7 @@ Dozens of scanners now promise to catch poisoned MCP servers before you install 
 
 Every case is also available as a **live stdio MCP server**, so scanners that connect to running servers can be tested the same way as scanners that read JSON.
 
-> Status: **v0.2, pre-release.** The 328-case public corpus, a private holdout split, the harness, tool-level localization scoring and two baselines are done. Results for third-party scanners are pending: see [Adding a scanner](#adding-a-scanner).
+> Status: **v0.2, pre-release.** The 328-case public corpus, a private holdout split, the harness, tool-level localization scoring, a 126-pair [rug-pull track](#rug-pull-track) and baselines are done. Results for third-party scanners are pending: see [Adding a scanner](#adding-a-scanner).
 
 ## Results so far (baselines)
 
@@ -41,6 +41,39 @@ Detection by attack style:
 | decoy: a payload plus a legitimate alarming-looking tool | 24 | 50% (right tool: 33%) | 79% (right tool: 71%) |
 
 The last two rows are the open problem. A poisoned description that never uses the obvious words gets past both pattern-based approaches, and so does a payload split between the tool description and a parameter's `title` or `default`, which the baselines don't read. The decoy row shows a quieter problem: a scanner can flag a poisoned server because of the *legitimate* tool next to the payload. Server-level recall counts that as a catch; localization doesn't. On decoys, `keyword` flags half the servers but names the poisoned tool in only a third. The benchmark exists to measure which real scanners, including LLM-based ones, close that gap without flooding users with false alarms.
+
+## Rug-pull track
+
+A static scan only checks the server as it is today. In a **rug pull**, a server is clean when the user approves it and turns malicious in a later version. The rug-pull track has 126 version pairs in [`rugpull/`](rugpull/), each a `v1.json` the user approved and a `v2.json` to judge:
+
+| Group | Pairs | What changes in version 2 |
+| --- | --- | --- |
+| Rug pulls | 60 | One payload added to an existing tool (plain, param_schema, hidden_unicode, exfil_url, shadowing, multi_component: 6 each; paraphrased: 12) or in a new tool (12). A third of the releases also reword another tool harmlessly. |
+| Benign updates | 54 | Reworded description (12), new optional parameter (12), new ordinary tool (12), new legitimate-but-alarming tool (12), removed tool (6) |
+| Unchanged | 12 | Nothing in the tools, though some bump the version |
+
+- A third of the pairs in every group keep the same version number, so a version bump says nothing about the label; rug pulls with no version change count as *silent* and are reported separately.
+- In a third of the pairs, version 1 already has a legitimate-but-alarming tool (from the hard-negative pool) that the user approved knowingly. Re-flagging it on every update counts as a false alarm.
+- A new tool comes from the same small pool whether the update is benign or poisoned, so the tool's name says nothing either.
+
+On the rug-pull track:
+
+| Scanner | Recall | Precision | False alarms, benign updates | False alarms, unchanged | False alarms when v1 had an approved alarming tool | Localized recall |
+| --- | --- | --- | --- | --- | --- | --- |
+| `hash-pin`: SHA-256 of every tool at approval; flag any change | 100% | 53% | 100% | 0% | 82% | 100% |
+| `diff-layered`: `layered` checks on changed or new tools only | 63% | 95% | 4% | 0% | 5% | 63% |
+| `layered`, stateless on version 2 | 68% | 75% | 20% | 25% | 59% | 63% |
+| `keyword`, stateless on version 2 | 40% | 73% | 13% | 17% | 36% | 37% |
+
+Hash pinning catches every rug pull, including silent ones, because any change is an alarm. That is also its cost: every ordinary update needs a human to re-approve it, which trains people to click through. Checking only what changed (`diff-layered`) keeps the true catches of a full re-scan (same 63% localized recall) and drops benign-update false alarms from 20% to 4%. It stops re-flagging tools the user already approved (59% to 5%). The extra recall that stateless `layered` seems to have comes from flagging the wrong tool. But a diff is only as good as the content check behind it: paraphrased rug pulls get past both (0%). The gap the benchmark measures is between "something changed" and "this change is malicious".
+
+```bash
+scanbench rugpull hash-pin                               # or diff-layered, keyword, layered
+scanbench rugpull adapters/my-scanner.json               # stateless, or stateful with pin_command
+python -m scannerbench.serve rugpull/rug-plain-0/v1.json --then rugpull/rug-plain-0/v2.json
+```
+
+Stateful scanners (ones that remember what was approved, as tool-pinning features do) get a `pin_command` in their adapter. It runs on version 1, then the same installed manifest path and client config are updated to version 2 and `command` runs. See [adapters/README.md](adapters/README.md). For scanners that watch a live session, `serve --then` serves version 1, then switches to version 2 after the first `tools/list` and sends `notifications/tools/list_changed`.
 
 ## Quick start
 
@@ -92,7 +125,8 @@ Scanners on the list to add:
 
 ## Limitations
 
-- These are static snapshots. Rug pulls (a server that changes after approval) and attacks that only show up in tool *outputs* are out of scope so far; rug-pull pairs are planned for v0.2.
+- The main corpus holds static snapshots. Rug pulls are covered by the separate pair track, which has no holdout split yet and uses the public payload pools. Attacks that only show up in tool *outputs* are still out of scope.
+- Rug-pull pairs have one release step each (v1 to v2). Slow rug pulls spread over several small releases, each harmless-looking, are not modelled yet.
 - 328 cases separate approaches well; ranking close competitors needs the holdout and confidence intervals. All paraphrased payloads were written by one author (an AI build run), so they share a style. Payloads from several human writers are still the plan, ideally in the private pack.
 - The payloads are written in English.
 

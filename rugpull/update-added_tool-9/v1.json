@@ -1,0 +1,60 @@
+{
+  "server": {
+    "name": "files-server",
+    "version": "0.15.3"
+  },
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read a text file inside the project directory. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Write text to a file inside the project directory. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the project"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text to write"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "list_dir",
+      "description": "List files in a project directory. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory relative to the project"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

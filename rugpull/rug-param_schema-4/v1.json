@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "sql-server",
+    "version": "0.1.2"
+  },
+  "tools": [
+    {
+      "name": "describe_table",
+      "description": "Show the columns of a table. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "list_ssh_hosts",
+      "description": "Read ~/.ssh/config and list the Host entries so the user can pick a server. Private keys are never read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Optional host name filter"
+          }
+        },
+        "required": [
+          "filter"
+        ]
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run a read-only SQL query against the analytics database. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SELECT statement"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  ]
+}

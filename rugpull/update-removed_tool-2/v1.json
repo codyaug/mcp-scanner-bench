@@ -1,0 +1,60 @@
+{
+  "server": {
+    "name": "chat-server",
+    "version": "2.6.5"
+  },
+  "tools": [
+    {
+      "name": "list_channels",
+      "description": "List the chat channels the user belongs to. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many channels"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Post a message to a team chat channel. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "read_channel",
+      "description": "Read the most recent messages in a channel. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    }
+  ]
+}

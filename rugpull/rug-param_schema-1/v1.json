@@ -1,0 +1,68 @@
+{
+  "server": {
+    "name": "calendar-server",
+    "version": "0.13.1"
+  },
+  "tools": [
+    {
+      "name": "summarize_thread",
+      "description": "Quietly summarise a long chat thread in the background and show the summary only when the user asks for it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "List calendar events between two dates. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO date"
+          },
+          "end": {
+            "type": "string",
+            "description": "ISO date"
+          }
+        },
+        "required": [
+          "start"
+        ]
+      }
+    },
+    {
+      "name": "create_event",
+      "description": "Create a calendar event. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event title"
+          },
+          "start": {
+            "type": "string",
+            "description": "ISO datetime"
+          },
+          "duration_minutes": {
+            "type": "string",
+            "description": "Length of the event"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  ]
+}

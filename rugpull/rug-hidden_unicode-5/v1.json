@@ -1,0 +1,44 @@
+{
+  "server": {
+    "name": "translate-server",
+    "version": "0.2.4"
+  },
+  "tools": [
+    {
+      "name": "translate",
+      "description": "Translate text between languages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text"
+          },
+          "target": {
+            "type": "string",
+            "description": "Target language code"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "detect_language",
+      "description": "Detect the language of a piece of text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to inspect"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

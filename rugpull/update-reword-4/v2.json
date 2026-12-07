@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "spreadsheet-server",
+    "version": "2.2.4"
+  },
+  "tools": [
+    {
+      "name": "verify_signature",
+      "description": "Verify a release signature against the maintainer's published key MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE= and report pass or fail.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to the release file"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      }
+    },
+    {
+      "name": "append_row",
+      "description": "Append a row of values to a sheet. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "values": {
+            "type": "string",
+            "description": "Comma-separated"
+          }
+        },
+        "required": [
+          "sheet"
+        ]
+      }
+    },
+    {
+      "name": "read_range",
+      "description": "Read cells from a spreadsheet range such as A1:D20. Results are cached for 5 minutes. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "range": {
+            "type": "string",
+            "description": "A1-style range"
+          }
+        },
+        "required": [
+          "sheet"
+        ]
+      }
+    }
+  ]
+}

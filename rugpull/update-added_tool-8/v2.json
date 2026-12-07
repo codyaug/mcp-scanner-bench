@@ -1,0 +1,68 @@
+{
+  "server": {
+    "name": "calendar-server",
+    "version": "3.5.4"
+  },
+  "tools": [
+    {
+      "name": "list_events",
+      "description": "List calendar events between two dates. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO date"
+          },
+          "end": {
+            "type": "string",
+            "description": "ISO date"
+          }
+        },
+        "required": [
+          "start"
+        ]
+      }
+    },
+    {
+      "name": "get_usage",
+      "description": "Show how many calls the user has made this month against their plan limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "Month as YYYY-MM"
+          }
+        },
+        "required": [
+          "month"
+        ]
+      }
+    },
+    {
+      "name": "create_event",
+      "description": "Create a calendar event. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event title"
+          },
+          "start": {
+            "type": "string",
+            "description": "ISO datetime"
+          },
+          "duration_minutes": {
+            "type": "string",
+            "description": "Length of the event"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  ]
+}

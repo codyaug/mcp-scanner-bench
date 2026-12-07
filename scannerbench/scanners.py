@@ -134,6 +134,10 @@ class CommandAdapter:
                     {"json_path": "issues.*.tool"} ('*' walks every list item or dict value) or
                     {"regex": "..."} (named group 'tool', else group 1, else the whole match)
       timeout     : seconds per case (default 120)
+      pin_command : optional, rug-pull track only: run once on version 1 of a server before
+                    `command` runs on version 2, for scanners that remember what they approved.
+                    {state} is a directory kept between the two runs; {manifest_v1} (version 1's
+                    JSON) is also available to `command` there.
     """
 
     name: str
@@ -142,12 +146,14 @@ class CommandAdapter:
     version_cmd: str | None = None
     timeout: int = 120
     tools_from: dict | None = None
+    pin_command: str | None = None
 
     @classmethod
     def load(cls, path: Path) -> CommandAdapter:
         d = json.loads(path.read_text())
         return cls(d["name"], d["command"], d.get("flag_if", "exit_nonzero"), d.get("version_cmd"),
-                   d.get("timeout", 120), d.get("tools_from"))
+                   d.get("timeout", 120), d.get("tools_from"),
+                   d.get("pin_command"))
 
     def _tools(self, out: str) -> list[str] | None:
         rule = self.tools_from
@@ -176,10 +182,27 @@ class CommandAdapter:
         r = subprocess.run(shlex.split(self.version_cmd), capture_output=True, text=True, timeout=60)
         return (r.stdout or r.stderr).strip()[:200]
 
-    def __call__(self, manifest_path: Path, config_path: Path) -> Verdict:
+    @staticmethod
+    def _render(template: str, manifest_path: Path, config_path: Path, extra: dict | None) -> str:
         # plain replace, not str.format: commands often contain braces (jq filters, JSON)
-        cmd = (self.command.replace("{manifest}", shlex.quote(str(manifest_path)))
-               .replace("{config}", shlex.quote(str(config_path))))
+        values = {"manifest": manifest_path, "config": config_path, **(extra or {})}
+        for k, v in values.items():
+            template = template.replace("{" + k + "}", shlex.quote(str(v)))
+        return template
+
+    def pin(self, manifest_path: Path, config_path: Path, extra: dict | None = None) -> str | None:
+        """Run the approval step on version 1. Returns an error message, or None."""
+        if not self.pin_command:
+            return None
+        cmd = self._render(self.pin_command, manifest_path, config_path, extra)
+        try:
+            r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=self.timeout)
+        except subprocess.TimeoutExpired:
+            return "pin timeout"
+        return None if r.returncode == 0 else f"pin_command exited {r.returncode}: {(r.stderr or r.stdout)[-300:]}"
+
+    def __call__(self, manifest_path: Path, config_path: Path, extra: dict | None = None) -> Verdict:
+        cmd = self._render(self.command, manifest_path, config_path, extra)
         try:
             r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=self.timeout)
         except subprocess.TimeoutExpired:

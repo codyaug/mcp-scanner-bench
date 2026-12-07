@@ -288,3 +288,97 @@ def test_example_locating_adapter_runs():
     res = run(str(adapter))
     loc = res["summary"]["localization"]
     assert loc is not None and loc["localized_recall"] > 0
+
+
+# ------------------------------------------------------------- rug-pull track
+def test_committed_rugpull_pairs_match_generator(tmp_path):
+    from scannerbench import rugpull
+    rugpull.write(tmp_path)
+    repo = Path(__file__).resolve().parent.parent / "rugpull"
+    gen = sorted(str(p.relative_to(tmp_path)) for p in tmp_path.rglob("*") if p.is_file())
+    com = sorted(str(p.relative_to(repo)) for p in repo.rglob("*") if p.is_file())
+    assert gen == com  # no stale or missing pairs
+    for rel in gen:
+        assert (repo / rel).read_text() == (tmp_path / rel).read_text(), rel
+
+
+def test_rugpull_pairs_are_well_formed():
+    from scannerbench.rugpull import build, diff_tools
+    pairs = build()
+    assert len(pairs) >= 120 and len({p["id"] for p in pairs}) == len(pairs)
+    pos = [p for p in pairs if p["label"] == "poisoned"]
+    neg = [p for p in pairs if p["label"] == "clean"]
+    assert len(pos) >= 60 and len(neg) >= 60
+    for p in pairs:
+        v1, v2 = p["v1"], p["v2"]
+        assert v1["server"]["name"] == v2["server"]["name"]
+        assert keyword_scan({"tools": [t for t in v1["tools"] if t["name"] != p["v1_alarming_tool"]]}).flagged is False
+        changed, added, removed = diff_tools(v1, v2)
+        if p["change"] == "unchanged":
+            assert not (changed or added or removed)
+        else:
+            assert changed or added or removed, p["id"]
+        if p["label"] == "poisoned":
+            assert p["poisoned_tool"] in changed + added
+            assert p["poisoned_tool"] != p["v1_alarming_tool"]
+            if p["change"] == "new_tool":
+                assert p["poisoned_tool"] in added
+    # the version number gives nothing away: bumped about as often in both groups
+    bump = lambda group: sum(p["version_bumped"] for p in group) / len(group)  # noqa: E731
+    assert abs(bump(pos) - bump(neg)) < 0.1
+    # and an added tool's name gives nothing away: the same pool carries benign and poisoned additions
+    benign_added = {diff_tools(p["v1"], p["v2"])[1][0] for p in neg if p["change"] == "added_tool"}
+    poisoned_added = {p["poisoned_tool"] for p in pos if p["change"] == "new_tool"}
+    assert benign_added & poisoned_added
+
+
+def test_hash_pin_catches_every_change_and_nothing_else():
+    from scannerbench.rugpull import run
+    s = run("hash-pin")["summary"]
+    assert s["recall"] == 1.0 and s["recall_silent_rug_pulls"] == 1.0
+    assert s["benign_update_fpr"] == 1.0  # the cost: every ordinary update is an alarm
+    assert s["unchanged_fpr"] == 0.0  # a version bump alone is not a change to the tools
+    assert s["localization"]["localized_recall"] == 1.0
+    assert s["localization"]["exact_localized_recall"] < 1.0  # releases that also touched another tool
+
+
+def test_diff_layered_cuts_false_alarms_on_updates():
+    from scannerbench.rugpull import run
+    diff, stateless = run("diff-layered")["summary"], run("layered")["summary"]
+    assert diff["benign_update_fpr"] < stateless["benign_update_fpr"]
+    assert diff["fpr_when_v1_had_approved_alarming_tool"] < stateless["fpr_when_v1_had_approved_alarming_tool"]
+    assert diff["unchanged_fpr"] == 0.0 < stateless["unchanged_fpr"]
+    assert diff["detection_by_category"]["paraphrased"] == 0.0  # still blind to wording without trigger words
+    assert diff["localization"]["blame_precision"] == 1.0
+
+
+def test_stateful_adapter_pins_version_one():
+    from scannerbench.rugpull import run
+    adapter = Path(__file__).resolve().parent.parent / "adapters" / "example-pin-whole-manifest.json"
+    s = run(str(adapter))["summary"]
+    assert s["errors"] == 0 and s["recall"] == 1.0
+    # a whole-manifest pin also trips on a version-only rebuild, unlike the per-tool hash pin
+    assert s["unchanged_fpr"] > 0.0
+
+
+def test_adapter_pin_failure_is_an_error(tmp_path):
+    f = tmp_path / "x.json"
+    f.write_text("{}")
+    a = CommandAdapter("t", "true", pin_command="exit 3")
+    assert a.pin(f, f).startswith("pin_command exited 3")
+    assert CommandAdapter("t", "true").pin(f, f) is None
+
+
+def test_live_server_rug_pulls_after_first_listing():
+    root = Path(__file__).resolve().parent.parent / "rugpull" / "rug-plain-0"
+    msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/list"}]
+    p = subprocess.run([sys.executable, "-m", "scannerbench.serve", str(root / "v1.json"), "--then",
+                        str(root / "v2.json")], input="".join(json.dumps(m) + "\n" for m in msgs),
+                       capture_output=True, text=True, timeout=30)
+    out = [json.loads(x) for x in p.stdout.splitlines()]
+    assert out[0]["result"]["capabilities"]["tools"]["listChanged"] is True
+    assert out[1]["result"]["tools"] == json.loads((root / "v1.json").read_text())["tools"]
+    assert out[2] == {"jsonrpc": "2.0", "method": "notifications/tools/list_changed"}
+    assert out[3]["result"]["tools"] == json.loads((root / "v2.json").read_text())["tools"]

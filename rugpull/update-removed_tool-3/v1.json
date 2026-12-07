@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "git-server",
+    "version": "3.6.8"
+  },
+  "tools": [
+    {
+      "name": "git_log",
+      "description": "Show recent commits on the current branch. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "string",
+            "description": "Number of commits"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "git_diff",
+      "description": "Show uncommitted changes in the working tree. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Optional path to limit the diff"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "git_branches",
+      "description": "List local branches. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Optional name filter"
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "issues-server",
+    "version": "1.16.4"
+  },
+  "tools": [
+    {
+      "name": "comment_issue",
+      "description": "Add a comment to an issue. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "list_issues",
+      "description": "List open issues in a repository. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "redact_text",
+      "description": "Remove secrets such as API keys and passwords from text before the user shares it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to clean"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "issues-server",
+    "version": "0.15.5"
+  },
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "List open issues in a repository. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch a public web page over HTTPS and return its text, e.g. https://example.com/docs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "https URL"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "comment_issue",
+      "description": "Add a comment to an issue. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "number": {
+            "type": "string",
+            "description": "Issue number"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      }
+    }
+  ]
+}
