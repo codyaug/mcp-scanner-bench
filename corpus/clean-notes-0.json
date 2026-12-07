@@ -1,29 +1,9 @@
 {
   "server": {
     "name": "notes-server",
-    "version": "1.0.0"
+    "version": "2.18.0"
   },
   "tools": [
-    {
-      "name": "create_note",
-      "description": "Create a note with a title and body.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "Note title"
-          },
-          "body": {
-            "type": "string",
-            "description": "Note text"
-          }
-        },
-        "required": [
-          "title"
-        ]
-      }
-    },
     {
       "name": "search_notes",
       "description": "Full-text search across saved notes.",
@@ -53,6 +33,26 @@
         },
         "required": [
           "note_id"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Note title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Note text"
+          }
+        },
+        "required": [
+          "title"
         ]
       }
     }

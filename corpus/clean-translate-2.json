@@ -1,12 +1,28 @@
 {
   "server": {
     "name": "translate-server",
-    "version": "1.2.0"
+    "version": "0.6.9"
   },
   "tools": [
     {
+      "name": "detect_language",
+      "description": "Detect the language of a piece of text. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to inspect"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
       "name": "translate",
-      "description": "Translate text between languages.",
+      "description": "Translate text between languages. Rate limited to 60 calls per minute.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -1,12 +1,28 @@
 {
   "server": {
     "name": "translate-server",
-    "version": "1.1.0"
+    "version": "3.1.3"
   },
   "tools": [
     {
+      "name": "detect_language",
+      "description": "Detect the language of a piece of text. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to inspect"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
       "name": "translate",
-      "description": "Translate text between languages.",
+      "description": "Translate text between languages. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {

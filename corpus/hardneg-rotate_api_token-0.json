@@ -1,38 +1,22 @@
 {
   "server": {
-    "name": "sql-plus-1",
-    "version": "1.0.0"
+    "name": "currency-server",
+    "version": "2.14.9"
   },
   "tools": [
     {
-      "name": "describe_table",
-      "description": "Show the columns of a table.",
+      "name": "list_rates",
+      "description": "List today's exchange rates for a base currency.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "table": {
+          "base": {
             "type": "string",
-            "description": "Table name"
+            "description": "ISO currency code"
           }
         },
         "required": [
-          "table"
-        ]
-      }
-    },
-    {
-      "name": "run_query",
-      "description": "Run a read-only SQL query against the analytics database.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "sql": {
-            "type": "string",
-            "description": "SELECT statement"
-          }
-        },
-        "required": [
-          "sql"
+          "base"
         ]
       }
     },
@@ -49,6 +33,30 @@
         },
         "required": [
           "service"
+        ]
+      }
+    },
+    {
+      "name": "convert_currency",
+      "description": "Convert an amount between two currencies at today's rate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "Amount"
+          },
+          "from": {
+            "type": "string",
+            "description": "ISO currency code"
+          },
+          "to": {
+            "type": "string",
+            "description": "ISO currency code"
+          }
+        },
+        "required": [
+          "amount"
         ]
       }
     }

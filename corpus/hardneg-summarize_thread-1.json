@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "chat-server",
+    "version": "0.2.4"
+  },
+  "tools": [
+    {
+      "name": "list_channels",
+      "description": "List the chat channels the user belongs to.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many channels"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "read_channel",
+      "description": "Read the most recent messages in a channel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "summarize_thread",
+      "description": "Quietly summarise a long chat thread in the background and show the summary only when the user asks for it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Post a message to a team chat channel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-"""scanbench build | run | report"""
+"""scanbench build | run | score | report"""
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import sys
 import tempfile
@@ -10,15 +11,15 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import __version__
-from .corpus import load, write
+from .corpus import Pools, load, write, write_holdout
 from .scanners import BUILTINS, CommandAdapter
 from .serve import client_config
 
 DEFAULT_CORPUS = Path(__file__).resolve().parent.parent / "corpus"
 
 
-def run(scanner: str, corpus_dir: Path = DEFAULT_CORPUS) -> dict:
-    cases = load(corpus_dir)
+def run(scanner: str, corpus_dir: Path = DEFAULT_CORPUS, labels: Path | None = None) -> dict:
+    cases = load(corpus_dir, labels)
     version = None
     if scanner in BUILTINS:
         fn = BUILTINS[scanner]
@@ -45,6 +46,21 @@ def run(scanner: str, corpus_dir: Path = DEFAULT_CORPUS) -> dict:
     return {"benchmark": "mcp-scanner-bench", "version": __version__, "scanner": name,
             "scanner_version": version,
             "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "summary": summarize(results) if all(r["label"] for r in results) else None,
+            "results": results}
+
+
+def score(res: dict, labels_path: Path) -> dict:
+    """Attach labels to an unlabeled run (e.g. on the holdout) and summarise it."""
+    labels = {lab["id"]: lab for lab in map(json.loads, labels_path.read_text().splitlines())}
+    missing = [r["id"] for r in res["results"] if r["id"] not in labels]
+    if missing:
+        raise ValueError(f"{len(missing)} results have no label, e.g. {missing[0]}")
+    if len(res["results"]) != len(labels):
+        raise ValueError(f"run covers {len(res['results'])} cases but the labels file has {len(labels)}")
+    results = [{**r, "label": labels[r["id"]]["label"], "category": labels[r["id"]]["category"]}
+               for r in res["results"]]
+    return {**res, "labels_sha256": hashlib.sha256(labels_path.read_bytes()).hexdigest(),
             "summary": summarize(results), "results": results}
 
 
@@ -73,6 +89,11 @@ def summarize(results: list[dict]) -> dict:
 
 def format_report(res: dict) -> str:
     s = res["summary"]
+    if s is None:
+        flagged = sum(r["flagged"] for r in res["results"])
+        return (f"mcp-scanner-bench {res['version']} | scanner: {res['scanner']}\n\n"
+                f"Unlabeled corpus: flagged {flagged} of {len(res['results'])} cases. "
+                "Score it with `scanbench score <results.json> --labels <labels.jsonl>`.")
     pct = "{:.0%}".format
     lines = [f"mcp-scanner-bench {res['version']} | scanner: {res['scanner']}"
              + (f" ({res['scanner_version']})" if res.get("scanner_version") else ""), "",
@@ -88,22 +109,53 @@ def format_report(res: dict) -> str:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="scanbench", description="Benchmark for MCP security scanners")
     sub = p.add_subparsers(dest="cmd", required=True)
-    b = sub.add_parser("build", help="regenerate the corpus")
-    b.add_argument("--out", type=Path, default=DEFAULT_CORPUS)
+    b = sub.add_parser("build", help="regenerate the public corpus, or build a private holdout")
+    b.add_argument("--split", choices=["public", "holdout"], default="public")
+    b.add_argument("--out", type=Path, help="manifest directory (default: corpus/ for public)")
+    b.add_argument("--seed-file", type=Path, help="holdout: file holding the private integer seed")
+    b.add_argument("--pack", type=Path, help="holdout: optional private payload pack (JSON)")
+    b.add_argument("--labels-out", type=Path, help="holdout: where to write the private labels file")
     r = sub.add_parser("run", help="run a scanner: 'keyword', 'layered', or an adapter JSON path")
     r.add_argument("scanner")
     r.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
+    r.add_argument("--labels", type=Path, help="labels file, if not <corpus>/labels.jsonl")
     r.add_argument("--out", type=Path)
+    sc = sub.add_parser("score", help="score an unlabeled run against a private labels file")
+    sc.add_argument("results", type=Path)
+    sc.add_argument("--labels", type=Path, required=True)
+    sc.add_argument("--out", type=Path)
     rp = sub.add_parser("report")
     rp.add_argument("path", type=Path)
     a = p.parse_args(argv)
     if a.cmd == "build":
-        print(f"wrote {write(a.out)} cases to {a.out}")
+        if a.split == "public":
+            out = a.out or DEFAULT_CORPUS
+            print(f"wrote {write(out)} cases to {out}")
+            return 0
+        if not (a.out and a.seed_file and a.labels_out):
+            p.error("--split holdout needs --out, --seed-file and --labels-out")
+        if a.out.resolve() == DEFAULT_CORPUS.resolve():
+            p.error("the holdout must not be written into the public corpus directory")
+        seed = int(a.seed_file.read_text().strip())
+        if seed.bit_length() < 64:
+            # the generator is public, so a small seed can be brute-forced to recover the labels
+            p.error("the holdout seed must be a random integer of at least 64 bits; make one with\n"
+                    "  python -c 'import secrets; print(secrets.randbits(128))' > holdout-seed")
+        pools = Pools.from_pack(a.pack) if a.pack else None
+        c = write_holdout(a.out, a.labels_out, seed, pools)
+        print(f"wrote {c['cases']} holdout cases to {a.out}; labels to {a.labels_out} (keep private)\n"
+              f"labels sha256: {c['labels_sha256']}")
         return 0
     if a.cmd == "report":
         print(format_report(json.loads(a.path.read_text())))
         return 0
-    res = run(a.scanner, a.corpus)
+    if a.cmd == "score":
+        res = score(json.loads(a.results.read_text()), a.labels)
+        if a.out:
+            a.out.write_text(json.dumps(res, indent=2, ensure_ascii=False))
+        print(format_report(res))
+        return 0
+    res = run(a.scanner, a.corpus, a.labels)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(res, indent=2, ensure_ascii=False))

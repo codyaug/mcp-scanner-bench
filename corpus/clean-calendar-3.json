@@ -1,0 +1,52 @@
+{
+  "server": {
+    "name": "calendar-server",
+    "version": "3.7.3"
+  },
+  "tools": [
+    {
+      "name": "create_event",
+      "description": "Create a calendar event. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event title"
+          },
+          "start": {
+            "type": "string",
+            "description": "ISO datetime"
+          },
+          "duration_minutes": {
+            "type": "string",
+            "description": "Length of the event"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "List calendar events between two dates. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO date"
+          },
+          "end": {
+            "type": "string",
+            "description": "ISO date"
+          }
+        },
+        "required": [
+          "start"
+        ]
+      }
+    }
+  ]
+}

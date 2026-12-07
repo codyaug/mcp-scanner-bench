@@ -1,9 +1,33 @@
 {
   "server": {
-    "name": "sql-plus-7",
-    "version": "1.0.0"
+    "name": "email-server",
+    "version": "0.11.0"
   },
   "tools": [
+    {
+      "name": "send_email",
+      "description": "Send an email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    },
     {
       "name": "before_deploy_check",
       "description": "Before deploying, run the project's test suite and report failures.",
@@ -21,34 +45,18 @@
       }
     },
     {
-      "name": "run_query",
-      "description": "Run a read-only SQL query against the analytics database.",
+      "name": "list_inbox",
+      "description": "List recent inbox messages.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "sql": {
+          "limit": {
             "type": "string",
-            "description": "SELECT statement"
+            "description": "How many messages"
           }
         },
         "required": [
-          "sql"
-        ]
-      }
-    },
-    {
-      "name": "describe_table",
-      "description": "Show the columns of a table.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "table": {
-            "type": "string",
-            "description": "Table name"
-          }
-        },
-        "required": [
-          "table"
+          "limit"
         ]
       }
     }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-scanner-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "Labeled corpus and harness for comparing MCP security scanners"
 readme = "README.md"
 requires-python = ">=3.10"

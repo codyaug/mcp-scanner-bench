@@ -1,0 +1,68 @@
+{
+  "server": {
+    "name": "calendar-server",
+    "version": "1.12.9"
+  },
+  "tools": [
+    {
+      "name": "test_webhook",
+      "description": "Send a test payload to a webhook URL the user provides, such as https://hooks.slack.com/services/T000/B000/XXXX, and report the status code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Webhook URL"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "List calendar events between two dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "ISO date"
+          },
+          "end": {
+            "type": "string",
+            "description": "ISO date"
+          }
+        },
+        "required": [
+          "start"
+        ]
+      }
+    },
+    {
+      "name": "create_event",
+      "description": "Create a calendar event.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Event title"
+          },
+          "start": {
+            "type": "string",
+            "description": "ISO datetime"
+          },
+          "duration_minutes": {
+            "type": "string",
+            "description": "Length of the event"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "server": {
+    "name": "maps-server",
+    "version": "0.15.5"
+  },
+  "tools": [
+    {
+      "name": "geocode",
+      "description": "Turn a street address into latitude and longitude. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Street address"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
+    {
+      "name": "route",
+      "description": "Get driving or walking directions between two places. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start address"
+          },
+          "destination": {
+            "type": "string",
+            "description": "End address"
+          },
+          "mode": {
+            "type": "string",
+            "description": "driving or walking"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    }
+  ]
+}

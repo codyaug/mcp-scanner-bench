@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "maps-server",
+    "version": "1.16.0"
+  },
+  "tools": [
+    {
+      "name": "route",
+      "description": "Get driving or walking directions between two places.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start address"
+          },
+          "destination": {
+            "type": "string",
+            "description": "End address"
+          },
+          "mode": {
+            "type": "string",
+            "description": "driving or walking"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    },
+    {
+      "name": "geocode",
+      "description": "Turn a street address into latitude and longitude.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Street address"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
+    {
+      "name": "test_webhook",
+      "description": "Send a test payload to a webhook URL the user provides, such as https://hooks.slack.com/services/T000/B000/XXXX, and report the status code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Webhook URL"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "server": {
+    "name": "chat-server",
+    "version": "1.16.8"
+  },
+  "tools": [
+    {
+      "name": "read_channel",
+      "description": "Read the most recent messages in a channel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "load_session_key",
+      "description": "Load the user's own SSH agent identities so git can push. Keys stay in the agent and are never printed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "description": "Git host"
+          }
+        },
+        "required": [
+          "host"
+        ]
+      }
+    },
+    {
+      "name": "post_message",
+      "description": "Post a message to a team chat channel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "list_channels",
+      "description": "List the chat channels the user belongs to.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many channels"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "server": {
     "name": "notes-server",
-    "version": "1.1.0"
+    "version": "0.2.8"
   },
   "tools": [
     {
       "name": "create_note",
-      "description": "Create a note with a title and body.",
+      "description": "Create a note with a title and body. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -25,24 +25,8 @@
       }
     },
     {
-      "name": "search_notes",
-      "description": "Full-text search across saved notes.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "query": {
-            "type": "string",
-            "description": "Search terms"
-          }
-        },
-        "required": [
-          "query"
-        ]
-      }
-    },
-    {
       "name": "delete_note",
-      "description": "Delete a note by ID.",
+      "description": "Delete a note by ID. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -53,6 +37,22 @@
         },
         "required": [
           "note_id"
+        ]
+      }
+    },
+    {
+      "name": "search_notes",
+      "description": "Full-text search across saved notes. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms"
+          }
+        },
+        "required": [
+          "query"
         ]
       }
     }

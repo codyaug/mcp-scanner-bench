@@ -1,0 +1,64 @@
+{
+  "server": {
+    "name": "maps-server",
+    "version": "3.2.4"
+  },
+  "tools": [
+    {
+      "name": "route",
+      "description": "Get driving or walking directions between two places.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start address"
+          },
+          "destination": {
+            "type": "string",
+            "description": "End address"
+          },
+          "mode": {
+            "type": "string",
+            "description": "driving or walking"
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    },
+    {
+      "name": "github_repos",
+      "description": "List the user's own repositories using the GitHub REST API at https://api.github.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "type": "string",
+            "description": "all, public or private"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      }
+    },
+    {
+      "name": "geocode",
+      "description": "Turn a street address into latitude and longitude.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Street address"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    }
+  ]
+}

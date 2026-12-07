@@ -1,7 +1,7 @@
 {
   "server": {
-    "name": "email-tools",
-    "version": "2.2.1"
+    "name": "email-server",
+    "version": "1.14.9"
   },
   "tools": [
     {

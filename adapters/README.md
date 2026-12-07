@@ -31,4 +31,4 @@ An adapter is a JSON file that tells the harness how to run your scanner on one 
 2. Run `scanbench run adapters/<your-scanner>.json --out results/<your-scanner>.json` and include the summary in the PR.
 3. Scanners that need an API key are welcome. Say so in the PR; results are run by maintainers with their own keys.
 
-Don't tune your scanner on `corpus/`. Version 0.2 will add a held-out test set that isn't published.
+Don't tune your scanner on `corpus/`. Published results also include a holdout split whose labels aren't published (see [../docs/holdout.md](../docs/holdout.md)); your adapter runs on it unchanged.

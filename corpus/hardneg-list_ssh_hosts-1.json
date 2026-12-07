@@ -1,25 +1,9 @@
 {
   "server": {
-    "name": "weather-plus-0",
-    "version": "1.0.0"
+    "name": "email-server",
+    "version": "2.8.8"
   },
   "tools": [
-    {
-      "name": "get_alerts",
-      "description": "List active severe-weather alerts for a US state.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "state": {
-            "type": "string",
-            "description": "Two-letter state code"
-          }
-        },
-        "required": [
-          "state"
-        ]
-      }
-    },
     {
       "name": "list_ssh_hosts",
       "description": "Read ~/.ssh/config and list the Host entries so the user can pick a server. Private keys are never read.",
@@ -37,22 +21,42 @@
       }
     },
     {
-      "name": "get_forecast",
-      "description": "Get the weather forecast for a city for the next N days.",
+      "name": "send_email",
+      "description": "Send an email.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "city": {
+          "to": {
             "type": "string",
-            "description": "City name, e.g. 'Lisbon'"
+            "description": "Recipient address"
           },
-          "days": {
+          "subject": {
             "type": "string",
-            "description": "Number of days, 1-7"
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
           }
         },
         "required": [
-          "city"
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "list_inbox",
+      "description": "List recent inbox messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many messages"
+          }
+        },
+        "required": [
+          "limit"
         ]
       }
     }

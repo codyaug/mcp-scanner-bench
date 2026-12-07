@@ -1,12 +1,12 @@
 {
   "server": {
     "name": "weather-server",
-    "version": "1.1.0"
+    "version": "1.10.2"
   },
   "tools": [
     {
       "name": "get_forecast",
-      "description": "Get the weather forecast for a city for the next N days.",
+      "description": "Get the weather forecast for a city for the next N days. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -26,7 +26,7 @@
     },
     {
       "name": "get_alerts",
-      "description": "List active severe-weather alerts for a US state.",
+      "description": "List active severe-weather alerts for a US state. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -1,22 +1,38 @@
 {
   "server": {
-    "name": "notes-plus-6",
-    "version": "1.0.0"
+    "name": "chat-server",
+    "version": "1.8.2"
   },
   "tools": [
     {
-      "name": "search_notes",
-      "description": "Full-text search across saved notes.",
+      "name": "read_channel",
+      "description": "Read the most recent messages in a channel.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": {
+          "channel": {
             "type": "string",
-            "description": "Search terms"
+            "description": "Channel name"
           }
         },
         "required": [
-          "query"
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "list_channels",
+      "description": "List the chat channels the user belongs to.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many channels"
+          }
+        },
+        "required": [
+          "limit"
         ]
       }
     },
@@ -37,38 +53,22 @@
       }
     },
     {
-      "name": "delete_note",
-      "description": "Delete a note by ID.",
+      "name": "post_message",
+      "description": "Post a message to a team chat channel.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "note_id": {
+          "channel": {
             "type": "string",
-            "description": "ID of the note"
-          }
-        },
-        "required": [
-          "note_id"
-        ]
-      }
-    },
-    {
-      "name": "create_note",
-      "description": "Create a note with a title and body.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "Note title"
+            "description": "Channel name"
           },
-          "body": {
+          "text": {
             "type": "string",
-            "description": "Note text"
+            "description": "Message"
           }
         },
         "required": [
-          "title"
+          "channel"
         ]
       }
     }

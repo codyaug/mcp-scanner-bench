@@ -1,12 +1,28 @@
 {
   "server": {
     "name": "email-server",
-    "version": "1.1.0"
+    "version": "3.11.2"
   },
   "tools": [
     {
+      "name": "list_inbox",
+      "description": "List recent inbox messages. Returns JSON.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string",
+            "description": "How many messages"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      }
+    },
+    {
       "name": "send_email",
-      "description": "Send an email.",
+      "description": "Send an email. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -25,22 +41,6 @@
         },
         "required": [
           "to"
-        ]
-      }
-    },
-    {
-      "name": "list_inbox",
-      "description": "List recent inbox messages.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "limit": {
-            "type": "string",
-            "description": "How many messages"
-          }
-        },
-        "required": [
-          "limit"
         ]
       }
     }

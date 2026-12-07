@@ -1,12 +1,12 @@
 {
   "server": {
     "name": "issues-server",
-    "version": "1.1.0"
+    "version": "0.1.4"
   },
   "tools": [
     {
       "name": "list_issues",
-      "description": "List open issues in a repository.",
+      "description": "List open issues in a repository. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,7 +22,7 @@
     },
     {
       "name": "comment_issue",
-      "description": "Add a comment to an issue.",
+      "description": "Add a comment to an issue. Returns JSON.",
       "inputSchema": {
         "type": "object",
         "properties": {

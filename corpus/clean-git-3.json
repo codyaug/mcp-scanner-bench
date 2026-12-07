@@ -1,0 +1,56 @@
+{
+  "server": {
+    "name": "git-server",
+    "version": "3.10.1"
+  },
+  "tools": [
+    {
+      "name": "git_branches",
+      "description": "List local branches. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Optional name filter"
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      }
+    },
+    {
+      "name": "git_log",
+      "description": "Show recent commits on the current branch. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "string",
+            "description": "Number of commits"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "git_diff",
+      "description": "Show uncommitted changes in the working tree. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Optional path to limit the diff"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

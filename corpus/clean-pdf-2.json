@@ -1,0 +1,40 @@
+{
+  "server": {
+    "name": "pdf-server",
+    "version": "0.16.4"
+  },
+  "tools": [
+    {
+      "name": "page_count",
+      "description": "Count the pages in a PDF. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory. Rate limited to 60 calls per minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ]
+}

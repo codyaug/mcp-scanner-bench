@@ -1,49 +1,9 @@
 {
   "server": {
-    "name": "issues-plus-5",
-    "version": "1.0.0"
+    "name": "pdf-server",
+    "version": "0.12.7"
   },
   "tools": [
-    {
-      "name": "comment_issue",
-      "description": "Add a comment to an issue.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "repo": {
-            "type": "string",
-            "description": "owner/name"
-          },
-          "number": {
-            "type": "string",
-            "description": "Issue number"
-          },
-          "body": {
-            "type": "string",
-            "description": "Comment text"
-          }
-        },
-        "required": [
-          "repo"
-        ]
-      }
-    },
-    {
-      "name": "list_issues",
-      "description": "List open issues in a repository.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "repo": {
-            "type": "string",
-            "description": "owner/name"
-          }
-        },
-        "required": [
-          "repo"
-        ]
-      }
-    },
     {
       "name": "decode_base64",
       "description": "Decode a base64 string such as aGVsbG8gd29ybGQ= and return the text.",
@@ -57,6 +17,38 @@
         },
         "required": [
           "data"
+        ]
+      }
+    },
+    {
+      "name": "page_count",
+      "description": "Count the pages in a PDF.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "extract_text",
+      "description": "Extract the text of a PDF in the project directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "PDF path"
+          }
+        },
+        "required": [
+          "path"
         ]
       }
     }
