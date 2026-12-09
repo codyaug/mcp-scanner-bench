@@ -56,7 +56,7 @@ for cid, r in sorted(results.items()):
     for t in by_case.get(cid, []):
         if t.get("flagged"):
             for f in t.get("findings", []):
-                rule = f.get("rule_id") or f.get("pattern") or "?"
+                rule = f.get("id") or f.get("pattern") or "?"
                 rule_count[rule] += 1
                 rows.append(
                     (cid, t["tool"], rule, f.get("severity"), (f.get("code_snippet") or f.get("finding") or "")[:90])

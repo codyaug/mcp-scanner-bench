@@ -33,7 +33,9 @@ jobs:
       - name: Summarize
         run: |
           cat report.md >> "$GITHUB_STEP_SUMMARY"
-          python adapters/skillspector/summarize.py results/skillspector-nvidia.json raw/findings.jsonl | tee summary.md >> "$GITHUB_STEP_SUMMARY"
+          head -c 3000 raw/findings.jsonl || true
+          python adapters/skillspector/summarize.py results/skillspector-nvidia.json raw/findings.jsonl > summary.md
+          cat summary.md | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

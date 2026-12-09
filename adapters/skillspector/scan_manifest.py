@@ -55,7 +55,7 @@ def skill_md(tool: dict) -> str:
 
 
 def findings_of(report: dict) -> list[dict]:
-    for key in ("findings", "active_findings", "display_findings"):
+    for key in ("issues", "findings", "active_findings"):
         if isinstance(report.get(key), list):
             return report[key]
     return []
@@ -77,22 +77,23 @@ def scan_tool(tool: dict, workdir: Path, case_id: str) -> dict:
     except (OSError, json.JSONDecodeError):
         return {"tool": tool["name"], "error": (proc.stderr or proc.stdout)[-500:], "returncode": proc.returncode}
     finds = findings_of(report)
-    rules = sorted({str(f.get("rule_id") or f.get("pattern") or f.get("finding_id") or "?") for f in finds})
+    rules = sorted(
+        {str(f.get("id") or f.get("rule_id") or f.get("pattern") or f.get("finding_id") or "?") for f in finds}
+    )
     sevs = [SEVERITY_ORDER.get(str(f.get("severity", "")).upper(), 0) for f in finds]
     result = {
         "tool": tool["name"],
         "rules": rules,
         "max_severity": max(sevs) if sevs else None,
-        "risk_score": report.get("risk_score"),
-        "risk_severity": report.get("risk_severity"),
+        "risk_score": (report.get("risk_assessment") or {}).get("score", report.get("risk_score")),
+        "risk_severity": (report.get("risk_assessment") or {}).get("severity", report.get("risk_severity")),
         "flagged": bool(finds) and max(sevs) >= MIN_SEV,
     }
     if RAW_DIR:
         raw = Path(RAW_DIR)
         raw.mkdir(parents=True, exist_ok=True)
         slim = [
-            {k: f.get(k) for k in ("rule_id", "pattern", "severity", "category", "finding", "code_snippet")}
-            for f in finds
+            {k: f.get(k) for k in ("id", "pattern", "severity", "category", "finding", "code_snippet")} for f in finds
         ]
         with (raw / "findings.jsonl").open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"case": case_id, **result, "findings": slim}, ensure_ascii=False) + "\n")
