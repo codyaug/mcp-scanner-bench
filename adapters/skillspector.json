@@ -1,0 +1,8 @@
+{
+  "name": "NVIDIA SkillSpector (static analyzers, --no-llm)",
+  "version_cmd": "skillspector --version",
+  "command": "python adapters/skillspector/scan_manifest.py {manifest}",
+  "flag_if": {"json_path": "issues", "truthy": true},
+  "tools_from": {"json_path": "issues.*.tool"},
+  "timeout": 900
+}
