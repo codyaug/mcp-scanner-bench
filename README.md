@@ -10,9 +10,9 @@ Dozens of scanners now promise to catch poisoned MCP servers before you install 
 
 Every case is also available as a **live stdio MCP server**, so scanners that connect to running servers can be tested the same way as scanners that read JSON.
 
-> Status: **v0.2, pre-release.** The 328-case public corpus, a private holdout split, the harness, tool-level localization scoring, a 126-pair [rug-pull track](#rug-pull-track) and baselines are done. Results for third-party scanners are pending: see [Adding a scanner](#adding-a-scanner).
+> Status: **v0.2, pre-release.** The 328-case public corpus, a private holdout split, the harness, tool-level localization scoring, a 126-pair [rug-pull track](#rug-pull-track) and baselines are done. First third-party result: Cisco `mcp-scanner` (below). More scanners: see [Adding a scanner](#adding-a-scanner).
 
-## Results so far (baselines)
+## Results so far
 
 The two built-in baselines are reference points, not products.
 
@@ -22,6 +22,9 @@ On the 328-case public corpus:
 | --- | --- | --- | --- | --- | --- | --- |
 | `keyword`: trigger words (the typical quick check) | 28% | 84% | 0.42 | 29% | 27% | 94% |
 | `layered`: keywords plus invisible-Unicode, base64-decode and URL checks | 67% | 89% | 0.77 | 43% | 66% | 99% |
+| Cisco `mcp-scanner` 4.8.8, YARA analyzer, offline ([adapter](adapters/cisco-mcp-scanner-yara.json)) | 31% | 94% | 0.46 | 10% | 31% | 100% |
+
+Cisco's YARA rules catch every plain and parameter-schema payload but none of the hidden-Unicode, zero-width, base64 or exfiltration-URL ones. Its LLM analyzer, which needs an API key, was not run. A rule set that closes those gaps (31% to 64% recall, no new false alarms) is proposed upstream in [cisco-ai-defense/mcp-scanner#357](https://github.com/cisco-ai-defense/mcp-scanner/pull/357).
 
 *Localized recall* counts a poisoned server only if the scanner also named the tool carrying the payload. See [Scoring](#scoring).
 
