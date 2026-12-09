@@ -56,3 +56,7 @@ For each pair, the harness writes version 1 to a manifest file, runs `pin_comman
 3. Scanners that need an API key are welcome. Say so in the PR; results are run by maintainers with their own keys.
 
 Don't tune your scanner on `corpus/`. Published results also include a holdout split whose labels aren't published (see [../docs/holdout.md](../docs/holdout.md)); your adapter runs on it unchanged.
+
+## Adapters in this repo
+
+- `cisco-mcp-scanner-yara.json`: Cisco AI Defense `mcp-scanner`, YARA analyzer only, offline. Install with `pip install cisco-ai-mcp-scanner` (tested with 4.8.8). Its LLM and API analyzers need keys and are not covered by this adapter.

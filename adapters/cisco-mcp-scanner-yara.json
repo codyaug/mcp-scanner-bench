@@ -1,0 +1,8 @@
+{
+  "name": "cisco-mcp-scanner (YARA analyzer, offline static mode)",
+  "version_cmd": "python3 -c \"import importlib.metadata as m; print('cisco-ai-mcp-scanner', m.version('cisco-ai-mcp-scanner'))\"",
+  "command": "mcp-scanner --analyzers yara --format raw static --tools {manifest} | python3 -c \"import json,sys; d=json.load(sys.stdin); bad=[r['tool_name'] for r in d.get('scan_results',[]) if not r.get('is_safe',True)]; print(json.dumps({'issues':[{'tool':t} for t in bad]})); sys.exit(1 if bad else 0)\"",
+  "flag_if": "exit_nonzero",
+  "tools_from": {"json_path": "issues.*.tool"},
+  "timeout": 120
+}
