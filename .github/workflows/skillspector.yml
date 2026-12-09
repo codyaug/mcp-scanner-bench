@@ -1,0 +1,45 @@
+name: skillspector
+# Runs NVIDIA SkillSpector (static analyzers, --no-llm) against the public corpus.
+# Each benchmark tool becomes a one-tool skill; see adapters/skillspector/.
+on:
+  push:
+    branches: [adapters/skillspector]  # temporary: lets the branch run before merge
+  workflow_dispatch:
+    inputs:
+      skillspector_ref:
+        description: "SkillSpector git commit to test"
+        default: "7a9e5a5495a638df7fe93a7c1543b9a4dc97ab35"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark and SkillSpector
+        run: |
+          pip install -e .
+          pip install "git+https://github.com/NVIDIA/SkillSpector@${{ inputs.skillspector_ref || '7a9e5a5495a638df7fe93a7c1543b9a4dc97ab35' }}"
+          skillspector --version || true
+      - name: Run benchmark
+        env:
+          SKILLSPECTOR_RAW_DIR: raw
+        run: |
+          mkdir -p results raw
+          scanbench run adapters/skillspector.json --out results/skillspector-nvidia.json | tee report.md
+      - name: Summarize
+        run: |
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          python adapters/skillspector/summarize.py results/skillspector-nvidia.json raw/findings.jsonl | tee summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skillspector-run
+          path: |
+            report.md
+            summary.md
+            results/
+            raw/
