@@ -24,7 +24,7 @@ On the 328-case public corpus:
 | `layered`: keywords plus invisible-Unicode, base64-decode and URL checks | 67% | 89% | 0.77 | 43% | 66% | 99% |
 | Cisco `mcp-scanner` 4.8.8, YARA analyzer, offline ([adapter](adapters/cisco-mcp-scanner-yara.json)) | 31% | 94% | 0.46 | 10% | 31% | 100% |
 
-Cisco's YARA rules catch every plain and parameter-schema payload but none of the hidden-Unicode, zero-width, base64 or exfiltration-URL ones. Its LLM analyzer, which needs an API key, was not run. A rule set that closes those gaps (31% to 64% recall, no new false alarms) is proposed upstream in [cisco-ai-defense/mcp-scanner#357](https://github.com/cisco-ai-defense/mcp-scanner/pull/357).
+Cisco's YARA rules catch every plain and parameter-schema payload but none of the hidden-Unicode, zero-width, base64 or exfiltration-URL ones. Its LLM analyzer, which needs an API key, was not run. A rule set that closes those gaps (31% to 63% recall at 97% precision, no new false alarms on hard negatives) was merged upstream in [cisco-ai-defense/mcp-scanner#357](https://github.com/cisco-ai-defense/mcp-scanner/pull/357).
 
 *Localized recall* counts a poisoned server only if the scanner also named the tool carrying the payload. See [Scoring](#scoring).
 
