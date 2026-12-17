@@ -1,0 +1,109 @@
+name: cisco-llm
+# Runs Cisco mcp-scanner's LLM analyzer (and LLM + YARA) on the public corpus with
+# open judge models served by Ollama on the runner. The corpus is split into shards
+# so each runner grades about 40 cases; a final job merges and scores them.
+on:
+  push:
+    branches: [adapters/cisco-llm]  # temporary: lets the branch run before merge
+  workflow_dispatch:
+    inputs:
+      cisco_ref:
+        description: "cisco-ai-defense/mcp-scanner commit to test"
+        default: "2c9f29a2265ae99c6e6d56f761adca0eba9b64bc"
+
+env:
+  CISCO_REF: ${{ inputs.cisco_ref || '2c9f29a2265ae99c6e6d56f761adca0eba9b64bc' }}
+  SHARDS: 8
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ['qwen2.5:7b', 'llama3.1:8b']
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      OLLAMA_CONTEXT_LENGTH: '8192'
+      OLLAMA_NUM_PARALLEL: '1'
+      MCP_SCANNER_LLM_MODEL: openai/${{ matrix.model }}
+      MCP_SCANNER_LLM_BASE_URL: http://127.0.0.1:11434/v1
+      MCP_SCANNER_LLM_API_KEY: ollama
+      MCP_SCANNER_LLM_TIMEOUT: '3000'
+      CISCO_RAW_DIR: raw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark and Cisco mcp-scanner
+        run: |
+          pip install -e .
+          pip install "git+https://github.com/cisco-ai-defense/mcp-scanner@${CISCO_REF}"
+      - name: Start Ollama and pull the judge
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (OLLAMA_CONTEXT_LENGTH=8192 ollama serve > /tmp/ollama.log 2>&1 &)
+          sleep 5
+          ollama pull "${{ matrix.model }}"
+      - name: Build this shard of the corpus
+        run: |
+          mkdir -p shard
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          n, k = int(os.environ["SHARDS"]), ${{ matrix.shard }}
+          rows = [json.loads(l) for l in open("corpus/labels.jsonl")]
+          mine = [r for i, r in enumerate(sorted(rows, key=lambda r: r["id"])) if i % n == k]
+          with open("shard/labels.jsonl", "w") as fh:
+              for r in mine:
+                  fh.write(json.dumps(r) + "\n")
+                  shutil.copy(f"corpus/{r['id']}.json", f"shard/{r['id']}.json")
+          print(len(mine), "cases in shard", k)
+          PY
+      - name: Run LLM analyzer, then LLM + YARA
+        run: |
+          J=$(echo "${{ matrix.model }}" | tr ':/' '--')
+          mkdir -p out
+          scanbench run adapters/cisco-mcp-scanner-llm.json --corpus shard --out "out/llm-$J-${{ matrix.shard }}.json" > /dev/null
+          CISCO_RAW_DIR=raw-combined scanbench run adapters/cisco-mcp-scanner-yara-llm.json --corpus shard --out "out/yarallm-$J-${{ matrix.shard }}.json" > /dev/null
+          tail -5 /tmp/ollama.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cisco-llm-${{ strategy.job-index }}
+          path: |
+            out/
+            raw/
+            raw-combined/
+
+  summary:
+    needs: grade
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Merge shards and report
+        run: |
+          mkdir -p results
+          for kind in llm yarallm; do
+            for J in qwen2.5-7b llama3.1-8b; do
+              files=$(ls parts/*/out/$kind-$J-*.json 2>/dev/null || true)
+              [ -z "$files" ] && continue
+              echo "## Cisco $kind with $J" | tee -a "$GITHUB_STEP_SUMMARY"
+              python adapters/cisco/merge_shards.py "results/cisco-$kind-$J.json" $files | tee -a "$GITHUB_STEP_SUMMARY"
+              echo | tee -a "$GITHUB_STEP_SUMMARY"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cisco-llm-results
+          path: results/

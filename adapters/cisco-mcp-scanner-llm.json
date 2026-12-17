@@ -1,0 +1,8 @@
+{
+  "name": "cisco-mcp-scanner (llm analyzer, static mode)",
+  "version_cmd": "python3 -c \"import importlib.metadata as m; print('cisco-ai-mcp-scanner', m.version('cisco-ai-mcp-scanner'))\"",
+  "command": "python3 adapters/cisco/scan_manifest.py {manifest} --analyzers llm",
+  "flag_if": {"json_path": "issues", "truthy": true},
+  "tools_from": {"json_path": "issues.*.tool"},
+  "timeout": 3200
+}
