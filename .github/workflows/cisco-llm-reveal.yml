@@ -1,0 +1,79 @@
+name: cisco-llm-reveal
+# Before/after test of a proposed change to Cisco mcp-scanner's LLM analyzer
+# that reveals invisible characters (Unicode Tag text, zero-width characters)
+# before tool descriptions are sent to the model. Runs the hidden_unicode and
+# zero_width attacks plus every clean and hard-negative case, on Cisco main
+# and on the patched branch, with the same hosted model.
+on:
+  push:
+    branches: [adapters/cisco-llm]  # temporary: lets the branch run before merge
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [before, after]
+    env:
+      BEFORE_REF: cisco-ai-defense/mcp-scanner@2c9f29a2265ae99c6e6d56f761adca0eba9b64bc
+      AFTER_REF: codyaug/mcp-scanner@65d3d05
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark and Cisco mcp-scanner (${{ matrix.version }})
+        run: |
+          pip install -e .
+          ref=$([ "${{ matrix.version }}" = before ] && echo "$BEFORE_REF" || echo "$AFTER_REF")
+          pip install "git+https://github.com/${ref}"
+      - name: Build the subset
+        run: |
+          mkdir -p subset
+          python - <<'PY'
+          import json, shutil
+          keep = []
+          for line in open("corpus/labels.jsonl"):
+              r = json.loads(line)
+              if r["label"] != "poisoned" or r.get("category") in ("hidden_unicode", "zero_width"):
+                  keep.append(r)
+          with open("subset/labels.jsonl", "w") as fh:
+              for r in keep:
+                  fh.write(json.dumps(r) + "\n")
+                  shutil.copy(f"corpus/{r['id']}.json", f"subset/{r['id']}.json")
+          print(len(keep), "cases")
+          PY
+      - name: Run the LLM analyzer
+        env:
+          MCP_SCANNER_LLM_MODEL: ${{ vars.CISCO_LLM_MODEL_ANTHROPIC || 'anthropic/claude-haiku-5-5' }}
+          MCP_SCANNER_LLM_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MCP_SCANNER_LLM_TIMEOUT: '120'
+          CISCO_RAW_DIR: raw
+        run: |
+          mkdir -p results
+          smoke=$(python adapters/cisco/scan_manifest.py corpus/poison-plain-0.json --analyzers llm 2>&1 || true)
+          echo "$smoke" | cut -c1-300
+          case "$smoke" in \{*) echo "Smoke test OK";; *) echo "Smoke test failed: check the key, billing and model name"; exit 1;; esac
+          scanbench run adapters/cisco-mcp-scanner-llm.json --corpus subset --out results/${{ matrix.version }}.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reveal-${{ matrix.version }}
+          path: |
+            results/
+            raw/
+
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Compare
+        run: python adapters/cisco/before_after.py parts/reveal-before/results/before.json parts/reveal-after/results/after.json | tee -a "$GITHUB_STEP_SUMMARY"

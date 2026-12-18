@@ -4,8 +4,6 @@ name: cisco-llm-api
 # OPENAI_API_KEY). The key is never printed. Set the repository variable
 # CISCO_LLM_MODEL to override the default model.
 on:
-  push:
-    branches: [adapters/cisco-llm]  # temporary: lets the branch run before merge
   workflow_dispatch:
 
 jobs:
