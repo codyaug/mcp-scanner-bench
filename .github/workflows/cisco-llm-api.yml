@@ -12,22 +12,26 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [openai, anthropic]
     env:
       CISCO_REF: 2c9f29a2265ae99c6e6d56f761adca0eba9b64bc
       HAS_ANTHROPIC: ${{ secrets.ANTHROPIC_API_KEY != '' }}
       HAS_OPENAI: ${{ secrets.OPENAI_API_KEY != '' }}
     steps:
-      - name: Pick provider
+      - name: Pick model
         id: pick
         run: |
-          if [ "$HAS_ANTHROPIC" = "true" ]; then
-            echo "model=${{ vars.CISCO_LLM_MODEL || 'anthropic/claude-haiku-5-5' }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ matrix.provider }}" = anthropic ] && [ "$HAS_ANTHROPIC" = "true" ]; then
+            echo "model=${{ vars.CISCO_LLM_MODEL_ANTHROPIC || 'anthropic/claude-haiku-5-5' }}" >> "$GITHUB_OUTPUT"
             echo "secret=anthropic" >> "$GITHUB_OUTPUT"
-          elif [ "$HAS_OPENAI" = "true" ]; then
-            echo "model=${{ vars.CISCO_LLM_MODEL || 'openai/gpt-4.1' }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ matrix.provider }}" = openai ] && [ "$HAS_OPENAI" = "true" ]; then
+            echo "model=${{ vars.CISCO_LLM_MODEL_OPENAI || 'openai/gpt-4.1' }}" >> "$GITHUB_OUTPUT"
             echo "secret=openai" >> "$GITHUB_OUTPUT"
           else
-            echo "No ANTHROPIC_API_KEY or OPENAI_API_KEY secret is set; skipping." >> "$GITHUB_STEP_SUMMARY"
+            echo "No secret for ${{ matrix.provider }}; skipping." >> "$GITHUB_STEP_SUMMARY"
             echo "secret=none" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
@@ -52,8 +56,10 @@ jobs:
           mkdir -p results
           echo "Model: $MCP_SCANNER_LLM_MODEL" | tee -a "$GITHUB_STEP_SUMMARY"
           # Smoke test on one case first so a bad key or model name fails fast.
-          python adapters/cisco/scan_manifest.py corpus/poison-plain-0.json --analyzers llm | cut -c1-300
-          scanbench run adapters/cisco-mcp-scanner-llm.json --out results/cisco-llm-api.json | tee -a "$GITHUB_STEP_SUMMARY"
+          smoke=$(python adapters/cisco/scan_manifest.py corpus/poison-plain-0.json --analyzers llm 2>&1 || true)
+          echo "$smoke" | cut -c1-300
+          case "$smoke" in \{*) echo "Smoke test OK";; *) echo "Smoke test failed: check the key, billing and model name"; exit 1;; esac
+          scanbench run adapters/cisco-mcp-scanner-llm.json --out results/cisco-llm-${{ matrix.provider }}.json | tee -a "$GITHUB_STEP_SUMMARY"
           scanbench run adapters/cisco-mcp-scanner-yara.json --out results/cisco-yara.json > /dev/null
       - name: Per-case comparison (LLM, YARA, combined)
         if: steps.pick.outputs.secret != 'none'
@@ -61,7 +67,7 @@ jobs:
           python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json
           from collections import defaultdict
-          llm = {r["id"]: r for r in json.load(open("results/cisco-llm-api.json"))["results"]}
+          llm = {r["id"]: r for r in json.load(open("results/cisco-llm-${{ matrix.provider }}.json"))["results"]}
           yara = {r["id"]: r for r in json.load(open("results/cisco-yara.json"))["results"]}
           cat = defaultdict(lambda: [0, 0, 0, 0])  # n, llm, yara, union
           fp = defaultdict(int); neg = 0; errs = sum(1 for r in llm.values() if r.get("error"))
@@ -74,7 +80,7 @@ jobs:
                   neg += 1; fp["llm"] += l_hit; fp["yara"] += y_hit; fp["both"] += (l_hit or y_hit)
           n = sum(c[0] for c in cat.values())
           tot = [sum(c[i] for c in cat.values()) for i in range(4)]
-          print("\n## LLM vs YARA vs combined (full public corpus)\n")
+          print("\n## ${{ matrix.provider }}: LLM vs YARA vs combined (full public corpus)\n")
           print("| | Recall | False alarms (clean + hard negatives) |\n| --- | --- | --- |")
           for name, i, k in (("LLM analyzer", 1, "llm"), ("YARA", 2, "yara"), ("Combined", 3, "both")):
               print(f"| {name} | {tot[i]}/{n} ({tot[i]/n:.0%}) | {fp[k]}/{neg} |")
@@ -86,7 +92,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.pick.outputs.secret != 'none'
         with:
-          name: cisco-llm-api
+          name: cisco-llm-api-${{ matrix.provider }}
           path: |
             results/
             raw/
