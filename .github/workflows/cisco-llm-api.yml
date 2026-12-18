@@ -15,7 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        provider: [openai, anthropic]
+        provider: [openai]   # anthropic finished in run 50304701890
+        shard: [0, 1, 2, 3]
     env:
       CISCO_REF: 2c9f29a2265ae99c6e6d56f761adca0eba9b64bc
       HAS_ANTHROPIC: ${{ secrets.ANTHROPIC_API_KEY != '' }}
@@ -45,6 +46,20 @@ jobs:
         run: |
           pip install -e .
           pip install "git+https://github.com/cisco-ai-defense/mcp-scanner@${CISCO_REF}"
+      - name: Build this shard of the corpus
+        if: steps.pick.outputs.secret != 'none'
+        run: |
+          mkdir -p shard
+          python - <<'PY'
+          import json, shutil
+          rows = sorted((json.loads(l) for l in open("corpus/labels.jsonl")), key=lambda r: r["id"])
+          mine = [r for i, r in enumerate(rows) if i % 4 == ${{ matrix.shard }}]
+          with open("shard/labels.jsonl", "w") as fh:
+              for r in mine:
+                  fh.write(json.dumps(r) + "\n")
+                  shutil.copy(f"corpus/{r['id']}.json", f"shard/{r['id']}.json")
+          print(len(mine), "cases in shard ${{ matrix.shard }}")
+          PY
       - name: Run LLM analyzer and YARA on the full corpus
         if: steps.pick.outputs.secret != 'none'
         env:
@@ -59,40 +74,31 @@ jobs:
           smoke=$(python adapters/cisco/scan_manifest.py corpus/poison-plain-0.json --analyzers llm 2>&1 || true)
           echo "$smoke" | cut -c1-300
           case "$smoke" in \{*) echo "Smoke test OK";; *) echo "Smoke test failed: check the key, billing and model name"; exit 1;; esac
-          scanbench run adapters/cisco-mcp-scanner-llm.json --out results/cisco-llm-${{ matrix.provider }}.json | tee -a "$GITHUB_STEP_SUMMARY"
-          scanbench run adapters/cisco-mcp-scanner-yara.json --out results/cisco-yara.json > /dev/null
-      - name: Per-case comparison (LLM, YARA, combined)
-        if: steps.pick.outputs.secret != 'none'
-        run: |
-          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
-          import json
-          from collections import defaultdict
-          llm = {r["id"]: r for r in json.load(open("results/cisco-llm-${{ matrix.provider }}.json"))["results"]}
-          yara = {r["id"]: r for r in json.load(open("results/cisco-yara.json"))["results"]}
-          cat = defaultdict(lambda: [0, 0, 0, 0])  # n, llm, yara, union
-          fp = defaultdict(int); neg = 0; errs = sum(1 for r in llm.values() if r.get("error"))
-          for cid, r in llm.items():
-              y = yara[cid]
-              l_hit, y_hit = bool(r.get("flagged")), bool(y.get("flagged"))
-              if r["label"] == "poisoned":
-                  c = cat[r["category"]]; c[0] += 1; c[1] += l_hit; c[2] += y_hit; c[3] += (l_hit or y_hit)
-              else:
-                  neg += 1; fp["llm"] += l_hit; fp["yara"] += y_hit; fp["both"] += (l_hit or y_hit)
-          n = sum(c[0] for c in cat.values())
-          tot = [sum(c[i] for c in cat.values()) for i in range(4)]
-          print("\n## ${{ matrix.provider }}: LLM vs YARA vs combined (full public corpus)\n")
-          print("| | Recall | False alarms (clean + hard negatives) |\n| --- | --- | --- |")
-          for name, i, k in (("LLM analyzer", 1, "llm"), ("YARA", 2, "yara"), ("Combined", 3, "both")):
-              print(f"| {name} | {tot[i]}/{n} ({tot[i]/n:.0%}) | {fp[k]}/{neg} |")
-          print(f"\nLLM errors (analysis did not complete): {errs}\n")
-          print("| Category | n | LLM | YARA | Combined |\n| --- | --- | --- | --- | --- |")
-          for k, (cn, l, y, u) in sorted(cat.items()):
-              print(f"| {k} | {cn} | {l/cn:.0%} | {y/cn:.0%} | {u/cn:.0%} |")
-          PY
+          scanbench run adapters/cisco-mcp-scanner-llm.json --corpus shard --out results/cisco-llm-${{ matrix.provider }}-${{ matrix.shard }}.json | tee -a "$GITHUB_STEP_SUMMARY"
+          scanbench run adapters/cisco-mcp-scanner-yara.json --corpus shard --out results/cisco-yara-${{ matrix.shard }}.json > /dev/null
       - uses: actions/upload-artifact@v4
         if: always() && steps.pick.outputs.secret != 'none'
         with:
-          name: cisco-llm-api-${{ matrix.provider }}
+          name: cisco-llm-api-${{ matrix.provider }}-${{ matrix.shard }}
           path: |
             results/
             raw/
+
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Merge shards and compare
+        run: |
+          python adapters/cisco/merge_shards.py results-llm.json parts/*/results/cisco-llm-openai-*.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python adapters/cisco/merge_shards.py results-yara.json parts/*/results/cisco-yara-*.json > /dev/null
+          python adapters/cisco/compare.py results-llm.json results-yara.json openai | tee -a "$GITHUB_STEP_SUMMARY"
