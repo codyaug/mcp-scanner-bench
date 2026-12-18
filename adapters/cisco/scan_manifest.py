@@ -60,13 +60,14 @@ def scan(manifest: str, analyzers: str):
             if res.get("total_findings") and not is_incomplete(res) and str(res.get("severity", "")).upper() != "SAFE"
         }
         failed = [name for name, res in per_analyzer.items() if is_incomplete(res)]
+        why = {name: res.get("threat_summary", "") for name, res in per_analyzer.items() if is_incomplete(res)}
         if r.get("status") == "error" or r.get("is_safe") is None:
             failed.append("scan")
         if real:
             flagged.append({"tool": tool, "analyzers": real})
         if failed:
-            errors.append({"tool": tool, "failed": failed})
-        rows.append({"tool": tool, "flagged": bool(real), "real": real, "failed": failed})
+            errors.append({"tool": tool, "failed": failed, "why": [w[-120:] for w in why.values()]})
+        rows.append({"tool": tool, "flagged": bool(real), "real": real, "failed": failed, "why": why})
 
     return flagged, errors, rows
 
