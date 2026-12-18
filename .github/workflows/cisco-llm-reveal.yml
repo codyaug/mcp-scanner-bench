@@ -12,9 +12,10 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     strategy:
       fail-fast: false
+      max-parallel: 1  # one at a time, so the two versions don't share the API rate limit
       matrix:
         version: [before, after]
     env:
@@ -51,6 +52,8 @@ jobs:
           MCP_SCANNER_LLM_MODEL: ${{ vars.CISCO_LLM_MODEL_ANTHROPIC || 'anthropic/claude-haiku-5-5' }}
           MCP_SCANNER_LLM_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MCP_SCANNER_LLM_TIMEOUT: '120'
+          CISCO_RETRIES: '3'
+          CISCO_RETRY_WAIT: '60'
           CISCO_RAW_DIR: raw
         run: |
           mkdir -p results

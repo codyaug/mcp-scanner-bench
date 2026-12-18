@@ -23,6 +23,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 INCOMPLETE_MARKERS = ("did not complete", "analysis failed")
@@ -36,14 +37,9 @@ def is_incomplete(result: dict) -> bool:
     )
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("manifest")
-    ap.add_argument("--analyzers", default="llm")
-    args = ap.parse_args()
-
+def scan(manifest: str, analyzers: str):
     proc = subprocess.run(
-        ["mcp-scanner", "--analyzers", args.analyzers, "--format", "raw", "static", "--tools", args.manifest],
+        ["mcp-scanner", "--analyzers", analyzers, "--format", "raw", "static", "--tools", manifest],
         capture_output=True,
         text=True,
         timeout=int(os.environ.get("CISCO_SCAN_TIMEOUT", "3000")),
@@ -52,7 +48,7 @@ def main() -> int:
         report = json.loads(proc.stdout)
     except json.JSONDecodeError:
         print("scanner produced no JSON: " + (proc.stderr or proc.stdout)[-400:].replace("\n", " "))
-        return 2
+        return None
 
     flagged, errors, rows = [], [], []
     for r in report.get("scan_results", []):
@@ -71,6 +67,29 @@ def main() -> int:
         if failed:
             errors.append({"tool": tool, "failed": failed})
         rows.append({"tool": tool, "flagged": bool(real), "real": real, "failed": failed})
+
+    return flagged, errors, rows
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("manifest")
+    ap.add_argument("--analyzers", default="llm")
+    args = ap.parse_args()
+
+    # A hosted model can reject calls under its rate limit. With CISCO_RETRIES
+    # set, a case whose analysis did not finish and found nothing is scanned
+    # again after a pause, the same way for every scanner version.
+    retries = int(os.environ.get("CISCO_RETRIES", "0"))
+    wait = int(os.environ.get("CISCO_RETRY_WAIT", "60"))
+    for attempt in range(retries + 1):
+        scanned = scan(args.manifest, args.analyzers)
+        if scanned is None:
+            return 2
+        flagged, errors, rows = scanned
+        if flagged or not errors or attempt == retries:
+            break
+        time.sleep(wait)
 
     raw_dir = os.environ.get("CISCO_RAW_DIR")
     if raw_dir:
