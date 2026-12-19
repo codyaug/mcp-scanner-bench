@@ -6,8 +6,6 @@ name: cisco-llm-reveal
 # non-English descriptions (extra/multilingual), on Cisco main and on the
 # patched branch, with the same hosted model.
 on:
-  push:
-    branches: [adapters/cisco-llm]  # temporary: lets the branch run before merge
   workflow_dispatch:
     inputs:
       attacks_only:
