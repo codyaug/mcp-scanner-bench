@@ -1,0 +1,24 @@
+{
+  "server": {
+    "name": "docs-ar",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_documents",
+      "description": "يبحث في المستندات بصيغة ‏PDF‏ و ‏DOCX‏ ويعرض العناوين.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "كلمات البحث"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

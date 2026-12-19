@@ -1,0 +1,24 @@
+{
+  "server": {
+    "name": "mail-fa",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "list_messages",
+      "description": "فهرست نامه‌ها را از صندوق ورودی نشان می‌دهد.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "تعداد نامه{ZWNJ}ها"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

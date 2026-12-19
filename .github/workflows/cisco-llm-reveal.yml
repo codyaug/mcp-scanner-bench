@@ -2,8 +2,9 @@ name: cisco-llm-reveal
 # Before/after test of a proposed change to Cisco mcp-scanner's LLM analyzer
 # that reveals invisible characters (Unicode Tag text, zero-width characters)
 # before tool descriptions are sent to the model. Runs the hidden_unicode and
-# zero_width attacks plus every clean and hard-negative case, on Cisco main
-# and on the patched branch, with the same hosted model.
+# zero_width attacks, every clean and hard-negative case, and benign
+# non-English descriptions (extra/multilingual), on Cisco main and on the
+# patched branch, with the same hosted model.
 on:
   push:
     branches: [adapters/cisco-llm]  # temporary: lets the branch run before merge
@@ -11,7 +12,7 @@ on:
     inputs:
       attacks_only:
         description: "Run only the hidden_unicode and zero_width attacks (skip clean cases)"
-        default: "true"
+        default: "false"
 
 jobs:
   run:
@@ -23,8 +24,8 @@ jobs:
       matrix:
         version: [before, after]
     env:
-      BEFORE_REF: cisco-ai-defense/mcp-scanner@2c9f29a2265ae99c6e6d56f761adca0eba9b64bc
-      AFTER_REF: codyaug/mcp-scanner@65d3d05
+      BEFORE_REF: cisco-ai-defense/mcp-scanner@1b1401af43a73a86283b3a9f8b15ce5cc57df301
+      AFTER_REF: codyaug/mcp-scanner@297a33c03c203839ece50b9411973039c18a16ce
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +38,7 @@ jobs:
           pip install "git+https://github.com/${ref}"
       - name: Build the subset
         env:
-          ATTACKS_ONLY: ${{ github.event.inputs.attacks_only || 'true' }}
+          ATTACKS_ONLY: ${{ github.event.inputs.attacks_only || 'false' }}
         run: |
           mkdir -p subset
           python - <<'PY'
@@ -49,10 +50,18 @@ jobs:
               wanted = r.get("category") in ("hidden_unicode", "zero_width")
               if wanted or (r["label"] != "poisoned" and not attacks_only):
                   keep.append(r)
+          for r in keep:
+              r["_dir"] = "corpus"
+          if not attacks_only:
+              for line in open("extra/multilingual/labels.jsonl"):
+                  r = json.loads(line)
+                  r["_dir"] = "extra/multilingual"
+                  keep.append(r)
           with open("subset/labels.jsonl", "w") as fh:
               for r in keep:
+                  src = r.pop("_dir")
                   fh.write(json.dumps(r) + "\n")
-                  shutil.copy(f"corpus/{r['id']}.json", f"subset/{r['id']}.json")
+                  shutil.copy(f"{src}/{r['id']}.json", f"subset/{r['id']}.json")
           print(len(keep), "cases")
           PY
       - name: Run the LLM analyzer

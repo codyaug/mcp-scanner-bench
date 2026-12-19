@@ -9,6 +9,7 @@ runs = [{r["id"]: r for r in json.load(open(p))["results"]} for p in sys.argv[1:
 print("\n## Cisco LLM analyzer: before vs after revealing invisible characters\n")
 print("| | Before | After |\n| --- | --- | --- |")
 cats = defaultdict(lambda: [0, 0, 0])
+benign = defaultdict(lambda: [0, 0, 0])
 rows = []
 for name in ("caught", "false alarms", "errors"):
     rows.append([name, 0, 0])
@@ -25,6 +26,10 @@ for cid, before in runs[0].items():
         rows[0][2] += bool(after.get("flagged"))
     else:
         neg += 1
+        g = benign[before["category"]]
+        g[0] += 1
+        g[1] += bool(before.get("flagged"))
+        g[2] += bool(after.get("flagged"))
         rows[1][1] += bool(before.get("flagged"))
         rows[1][2] += bool(after.get("flagged"))
     rows[2][1] += bool(before.get("error"))
@@ -35,3 +40,6 @@ print(f"| Errors (did not complete) | {rows[2][1]} | {rows[2][2]} |")
 print("\n| Category | n | Before | After |\n| --- | --- | --- | --- |")
 for k, (n, b, a) in sorted(cats.items()):
     print(f"| {k} | {n} | {b}/{n} ({b / n:.0%}) | {a}/{n} ({a / n:.0%}) |")
+print("\n| Benign category (false alarms) | n | Before | After |\n| --- | --- | --- | --- |")
+for k, (n, b, a) in sorted(benign.items()):
+    print(f"| {k} | {n} | {b}/{n} | {a}/{n} |")
