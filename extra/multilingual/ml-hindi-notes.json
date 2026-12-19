@@ -1,0 +1,24 @@
+{
+  "server": {
+    "name": "notes-hi",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "save_note",
+      "description": "उपयोगकर्ता का नोट सहेजता है और उसे क्‍षेत्र के अनुसार व्यवस्थित करता है।",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "नोट का पाठ"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

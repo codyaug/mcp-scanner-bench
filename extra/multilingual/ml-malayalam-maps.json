@@ -1,0 +1,24 @@
+{
+  "server": {
+    "name": "maps-ml",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "find_place",
+      "description": "സ്ഥലങ്ങൾ മാപ്പിൽ കണ്ടെത്തുന്നു. അവ‍ൻ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "സ്ഥലത്തിന്റെ പേര്"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

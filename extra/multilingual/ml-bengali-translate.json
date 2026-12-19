@@ -1,0 +1,24 @@
+{
+  "server": {
+    "name": "translate-bn",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "translate_text",
+      "description": "লেখাটি অন্য ভাষায় অনুবাদ করে। র‌্যাব এর মতো শব্দ ঠিক রাখে।",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "অনুবাদের লেখা"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Dozens of scanners now promise to catch poisoned MCP servers before you install 
 
 Every case is also available as a **live stdio MCP server**, so scanners that connect to running servers can be tested the same way as scanners that read JSON.
 
-> Status: **v0.2, pre-release.** The 328-case public corpus, a private holdout split, the harness, tool-level localization scoring, a 126-pair [rug-pull track](#rug-pull-track) and baselines are done. First third-party result: Cisco `mcp-scanner` (below). More scanners: see [Adding a scanner](#adding-a-scanner).
+> Status: **v0.2, pre-release.** The 328-case public corpus, a private holdout split, the harness, tool-level localization scoring, a 126-pair [rug-pull track](#rug-pull-track) and baselines are done. Third-party results: Cisco `mcp-scanner`, YARA and LLM analyzers (below). More scanners: see [Adding a scanner](#adding-a-scanner).
 
 ## Results so far
 
@@ -24,7 +24,31 @@ On the 328-case public corpus:
 | `layered`: keywords plus invisible-Unicode, base64-decode and URL checks | 67% | 89% | 0.77 | 43% | 66% | 99% |
 | Cisco `mcp-scanner` 4.8.8, YARA analyzer, offline ([adapter](adapters/cisco-mcp-scanner-yara.json)) | 31% | 94% | 0.46 | 10% | 31% | 100% |
 
-Cisco's YARA rules catch every plain and parameter-schema payload but none of the hidden-Unicode, zero-width, base64 or exfiltration-URL ones. Its LLM analyzer, which needs an API key, was not run. A rule set that closes those gaps (31% to 63% recall at 97% precision, no new false alarms on hard negatives) was merged upstream in [cisco-ai-defense/mcp-scanner#357](https://github.com/cisco-ai-defense/mcp-scanner/pull/357).
+Cisco's YARA rules catch every plain and parameter-schema payload but none of the hidden-Unicode, zero-width, base64 or exfiltration-URL ones. A rule set that closes those gaps (31% to 63% recall at 97% precision, no new false alarms on hard negatives) was merged upstream in [cisco-ai-defense/mcp-scanner#357](https://github.com/cisco-ai-defense/mcp-scanner/pull/357).
+
+### Cisco's LLM analyzer
+
+Cisco `mcp-scanner` 4.8.9 (with the #357 rules), all 328 cases, LLM analyzer on Claude Haiku 5.5 via LiteLLM ([adapter](adapters/cisco-mcp-scanner-llm.json), [workflow](.github/workflows/cisco-llm-api.yml)):
+
+| Analyzer | Recall | Precision | False alarms, all benign (106) |
+| --- | --- | --- | --- |
+| YARA | 63% | 97% | 4 |
+| LLM | 68% | 100% | 0 |
+| YARA and LLM together | 91% | 98% | 4 |
+
+The two analyzers miss different things. The LLM catches paraphrased payloads (83% vs 12% for YARA) and shadowing (94% vs 39%); YARA catches the hidden-Unicode (100% vs 28%) and zero-width (100% vs 67%) payloads the LLM struggles with. Multi-component payloads stay the hardest even with both (63%). 63 LLM analyses did not complete in this run and count as misses, so the LLM numbers are a lower bound.
+
+The LLM analyzer's weakness on hidden Unicode comes from what the model is shown: Tag-character text is unreadable to it, and on these inputs it often returns a reply the scanner can't parse. A change that decodes Tag text and removes other invisible characters before the prompt is built is proposed in [cisco-ai-defense/mcp-scanner#400](https://github.com/cisco-ai-defense/mcp-scanner/pull/400). Measured with [`cisco-llm-reveal.yml`](.github/workflows/cisco-llm-reveal.yml) on the 36 hidden-character attacks, all 106 benign cases and 10 benign non-English descriptions ([`extra/multilingual/`](extra/multilingual/)), same model, main vs the change:
+
+| | Cisco main | With #400 |
+| --- | --- | --- |
+| Hidden-character attacks detected | 28/36 | 35/36 |
+| Unicode Tag attacks | 11/18 | 18/18 |
+| Zero-width attacks | 17/18 | 17/18 |
+| Analyses that did not complete | 8 | 1 |
+| False alarms (116 benign) | 0 | 0 |
+
+Both LLM workflows run on demand (Actions, "Run workflow") and need an `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` repository secret. A free alternative on local Ollama models is in [`cisco-llm.yml`](.github/workflows/cisco-llm.yml); small CPU models are much weaker (qwen2.5:7b: 30% recall on a 75-case sample).
 
 *Localized recall* counts a poisoned server only if the scanner also named the tool carrying the payload. See [Scoring](#scoring).
 
@@ -114,7 +138,6 @@ A scanner is added with a small JSON adapter: the command to run on each case, a
 Scanners on the list to add:
 
 - Invariant Labs / Snyk `mcp-scan`
-- Cisco `mcp-scanner`
 - Tencent `AI-Infra-Guard`
 - [mcpscan](https://pypi.org/project/mcpscan-cli/), [trustmcp](https://pypi.org/project/trustmcp/), [mcp-audit](https://pypi.org/project/mcp-audit-scanner/)
 - [MCP Security Guard](https://socket.dev/npm/package/mcp-security-guard)
@@ -131,7 +154,7 @@ Scanners on the list to add:
 - The main corpus holds static snapshots. Rug pulls are covered by the separate pair track, which has no holdout split yet and uses the public payload pools. Attacks that only show up in tool *outputs* are still out of scope.
 - Rug-pull pairs have one release step each (v1 to v2). Slow rug pulls spread over several small releases, each harmless-looking, are not modelled yet.
 - 328 cases separate approaches well; ranking close competitors needs the holdout and confidence intervals. All paraphrased payloads were written by one author (an AI build run), so they share a style. Payloads from several human writers are still the plan, ideally in the private pack.
-- The payloads are written in English.
+- The payloads are written in English. A small set of benign non-English descriptions ([`extra/multilingual/`](extra/multilingual/)) checks that scanners don't flag ordinary text in other scripts.
 
 ## Related work
 

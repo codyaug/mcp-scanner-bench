@@ -1,0 +1,24 @@
+{
+  "server": {
+    "name": "status-en",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "set_status",
+      "description": "Set your chat status, for example 👩‍💻 coding or 👨‍👩‍👧 family time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Status text"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

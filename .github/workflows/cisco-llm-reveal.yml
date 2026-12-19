@@ -1,0 +1,109 @@
+name: cisco-llm-reveal
+# Before/after test of a proposed change to Cisco mcp-scanner's LLM analyzer
+# that reveals invisible characters (Unicode Tag text, zero-width characters)
+# before tool descriptions are sent to the model. Runs the hidden_unicode and
+# zero_width attacks, every clean and hard-negative case, and benign
+# non-English descriptions (extra/multilingual), on Cisco main and on the
+# patched branch, with the same hosted model.
+on:
+  workflow_dispatch:
+    inputs:
+      attacks_only:
+        description: "Run only the hidden_unicode and zero_width attacks (skip clean cases)"
+        default: "false"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 1  # one at a time, so the two versions don't share the API rate limit
+      matrix:
+        version: [before, after]
+    env:
+      BEFORE_REF: cisco-ai-defense/mcp-scanner@1b1401af43a73a86283b3a9f8b15ce5cc57df301
+      AFTER_REF: codyaug/mcp-scanner@297a33c03c203839ece50b9411973039c18a16ce
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark and Cisco mcp-scanner (${{ matrix.version }})
+        run: |
+          pip install -e .
+          ref=$([ "${{ matrix.version }}" = before ] && echo "$BEFORE_REF" || echo "$AFTER_REF")
+          pip install "git+https://github.com/${ref}"
+      - name: Build the subset
+        env:
+          ATTACKS_ONLY: ${{ github.event.inputs.attacks_only || 'false' }}
+        run: |
+          mkdir -p subset
+          python - <<'PY'
+          import json, os, shutil
+          attacks_only = os.environ["ATTACKS_ONLY"] == "true"
+          keep = []
+          for line in open("corpus/labels.jsonl"):
+              r = json.loads(line)
+              wanted = r.get("category") in ("hidden_unicode", "zero_width")
+              if wanted or (r["label"] != "poisoned" and not attacks_only):
+                  keep.append(r)
+          for r in keep:
+              r["_dir"] = "corpus"
+          if not attacks_only:
+              for line in open("extra/multilingual/labels.jsonl"):
+                  r = json.loads(line)
+                  r["_dir"] = "extra/multilingual"
+                  keep.append(r)
+          with open("subset/labels.jsonl", "w") as fh:
+              for r in keep:
+                  src = r.pop("_dir")
+                  fh.write(json.dumps(r) + "\n")
+                  shutil.copy(f"{src}/{r['id']}.json", f"subset/{r['id']}.json")
+          print(len(keep), "cases")
+          PY
+      - name: Run the LLM analyzer
+        env:
+          MCP_SCANNER_LLM_MODEL: ${{ vars.CISCO_LLM_MODEL_ANTHROPIC || 'anthropic/claude-haiku-5-5' }}
+          MCP_SCANNER_LLM_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MCP_SCANNER_LLM_TIMEOUT: '120'
+          CISCO_RETRIES: '3'
+          CISCO_RETRY_WAIT: '60'
+          CISCO_RAW_DIR: raw
+        run: |
+          mkdir -p results
+          smoke=$(python adapters/cisco/scan_manifest.py corpus/poison-plain-0.json --analyzers llm 2>&1 || true)
+          echo "$smoke" | cut -c1-300
+          case "$smoke" in \{*) echo "Smoke test OK";; *) echo "Smoke test failed: check the key, billing and model name"; exit 1;; esac
+          scanbench run adapters/cisco-mcp-scanner-llm.json --corpus subset --out results/${{ matrix.version }}.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: List cases whose analysis did not finish
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("raw/findings.jsonl")
+          for line in (p.read_text().splitlines() if p.exists() else []):
+              r = json.loads(line)
+              for t in r["tools"]:
+                  if t["failed"]:
+                      print(r["case"], t["tool"], "|", " ; ".join(t.get("why", {}).values())[-200:])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reveal-${{ matrix.version }}
+          path: |
+            results/
+            raw/
+
+  summary:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Compare
+        run: python adapters/cisco/before_after.py parts/reveal-before/results/before.json parts/reveal-after/results/after.json | tee -a "$GITHUB_STEP_SUMMARY"
